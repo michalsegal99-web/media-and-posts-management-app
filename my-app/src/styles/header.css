@@ -1,0 +1,120 @@
+/* HEADER */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #4f46e5 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* צד שמאל */
+.app-header .left {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* צד ימין */
+.app-header .right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* כפתורים כלליים */
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+/* Remote buttons */
+.nav-button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Logout */
+.logout-button {
+  background-color: rgba(239, 68, 68, 0.8);
+  color: white;
+}
+
+.logout-button:hover {
+  background-color: rgba(239, 68, 68, 1);
+  transform: translateY(-1px);
+}
+
+/* Info */
+.info-button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.info-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* שם המשתמש */
+.user-name {
+  font-weight: 600;
+  margin: 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 2rem;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.close-button {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.close-button:hover {
+  background-color: #d1d5db;
+}

@@ -1,0 +1,473 @@
+{
+  "posts": [
+    {
+      "userId": 1,
+      "id": "1",
+      "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+      "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+    },
+    {
+      "userId": 1,
+      "id": "2",
+      "title": "qui est esse",
+      "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+    },
+    {
+      "userId": 1,
+      "id": "3",
+      "title": "ea molestias quasi exercitationem repellat qui ipsa sit aut",
+      "body": "et iusto sed quo iure\nvoluptatem occaecati omnis eligendi aut ad\nvoluptatem doloribus vel accusantium quis pariatur\nmolestiae porro eius odio et labore et velit aut"
+    },
+    {
+      "userId": 2,
+      "id": "11",
+      "title": "et ea vero quia laudantium autem",
+      "body": "delectus reiciendis molestiae occaecati non minima eveniet qui voluptatibus\naccusamus in eum beatae sit\nvel qui neque voluptates ut commodi qui incidunt\nut animi commodi"
+    },
+    {
+      "userId": 2,
+      "id": "12",
+      "title": "in quibusdam tempore odit est dolorem",
+      "body": "itaque id aut magnam\npraesentium quia et ea odit et ea voluptas et\nsapiente quia nihil amet occaecati quia id voluptatem\nincidunt ea est distinctio odio"
+    },
+    {
+      "userId": 2,
+      "id": "13",
+      "title": "dolorum ut in voluptas mollitia et saepe quo animi",
+      "body": "aut dicta possimus sint mollitia voluptas commodi quo doloremque\niste corrupti reiciendis voluptatem eius rerum\nsit cumque quod eligendi laborum minima\nperferendis recusandae assumenda consectetur porro architecto ipsum ipsam"
+    },
+    {
+      "userId": 3,
+      "id": "22",
+      "title": "dolor sint quo a velit explicabo quia nam",
+      "body": "eos qui et ipsum ipsam suscipit aut\nsed omnis non odio\nexpedita earum mollitia molestiae aut atque rem suscipit\nnam impedit esse"
+    },
+    {
+      "userId": 3,
+      "id": "23",
+      "title": "maxime id vitae nihil numquam",
+      "body": "veritatis unde neque eligendi\nquae quod architecto quo neque vitae\nest illo sit tempora doloremque fugit quod\net et vel beatae sequi ullam sed tenetur perspiciatis"
+    },
+    {
+      "userId": 3,
+      "id": "24",
+      "title": "autem hic labore sunt dolores incidunt",
+      "body": "enim et ex nulla\nomnis voluptas quia qui\nvoluptatem consequatur numquam aliquam sunt\ntotam recusandae id dignissimos aut sed asperiores deserunt"
+    }
+  ],
+  "comments": [
+    {
+      "postId": 1,
+      "id": "1",
+      "name": "id labore ex et quam laborum",
+      "email": "Eliseo@gardner.biz",
+      "body": "laudantium enim quasi est quidem magnam voluptate ipsam eos\ntempora quo necessitatibus\ndolor quam autem quasi\nreiciendis et nam sapiente accusantium"
+    },
+    {
+      "postId": 1,
+      "id": "2",
+      "name": "quo vero reiciendis velit similique earum",
+      "email": "Jayne_Kuhic@sydney.com",
+      "body": "est natus enim nihil est dolore omnis voluptatem numquam\net omnis occaecati quod ullam at\nvoluptatem error expedita pariatur\nnihil sint nostrum voluptatem reiciendis et"
+    },
+    {
+      "postId": 2,
+      "id": "6",
+      "name": "et fugit eligendi deleniti quidem qui sint nihil autem",
+      "email": "Presley.Mueller@myrl.com",
+      "body": "doloribus at sed quis culpa deserunt consectetur qui praesentium\naccusamus fugiat dicta\nvoluptatem rerum ut voluptate autem\nvoluptatem repellendus aspernatur dolorem in"
+    },
+    {
+      "postId": 2,
+      "id": "7",
+      "name": "repellat consequatur praesentium vel minus molestias voluptatum",
+      "email": "Dallas@ole.me",
+      "body": "maiores sed dolores similique labore et inventore et\nquasi temporibus esse sunt id et\neos voluptatem aliquam\naliquid ratione corporis molestiae mollitia quia et magnam dolor"
+    },
+    {
+      "postId": 3,
+      "id": "13",
+      "name": "aut inventore non pariatur sit vitae voluptatem sapiente",
+      "email": "Kariane@jadyn.tv",
+      "body": "fuga eos qui dolor rerum\ninventore corporis exercitationem\ncorporis cupiditate et deserunt recusandae est sed quis culpa\neum maiores corporis et"
+    },
+    {
+      "postId": 3,
+      "id": "14",
+      "name": "et officiis id praesentium hic aut ipsa dolorem repudiandae",
+      "email": "Nathan@solon.io",
+      "body": "vel quae voluptas qui exercitationem\nvoluptatibus unde sed\nminima et qui ipsam aspernatur\nexpedita magnam laudantium et et quaerat ut qui dolorum"
+    },
+    {
+      "postId": 11,
+      "id": "52",
+      "name": "esse autem dolorum",
+      "email": "Abigail.OConnell@june.org",
+      "body": "et enim voluptatem totam laudantium\nimpedit nam labore repellendus enim earum aut\nconsectetur mollitia fugit qui repellat expedita sunt\naut fugiat vel illo quos aspernatur ducimus"
+    },
+    {
+      "postId": 11,
+      "id": "53",
+      "name": "maiores alias necessitatibus aut non",
+      "email": "Laverne_Price@scotty.info",
+      "body": "a at tempore\nmolestiae odit qui dolores molestias dolorem et\nlaboriosam repudiandae placeat quisquam\nautem aperiam consectetur maiores laboriosam nostrum"
+    },
+    {
+      "postId": 12,
+      "id": "59",
+      "name": "quis ducimus distinctio similique et illum minima ab libero",
+      "email": "Jameson@tony.info",
+      "body": "cumque molestiae officia aut fugiat nemo autem\nvero alias atque sed qui ratione quia\nrepellat vel earum\nea laudantium mollitia"
+    },
+    {
+      "postId": 12,
+      "id": "60",
+      "name": "expedita libero quos cum commodi ad",
+      "email": "Americo@estrella.net",
+      "body": "error eum quia voluptates alias repudiandae\naccusantium veritatis maiores assumenda\nquod impedit animi tempore veritatis\nanimi et et officiis labore impedit blanditiis repudiandae"
+    },
+    {
+      "postId": 13,
+      "id": "61",
+      "name": "quidem itaque dolores quod laborum aliquid molestiae",
+      "email": "Aurelio.Pfeffer@griffin.ca",
+      "body": "deserunt cumque laudantium\net et odit quia sint quia quidem\nquibusdam debitis fuga in tempora deleniti\nimpedit consequatur veniam reiciendis autem porro minima"
+    },
+    {
+      "postId": 13,
+      "id": "62",
+      "name": "libero beatae consequuntur optio est hic",
+      "email": "Vesta_Crooks@dora.us",
+      "body": "tempore dolorum corrupti facilis\npraesentium sunt iste recusandae\nunde quisquam similique\nalias consequuntur voluptates velit"
+    },
+    {
+      "postId": 22,
+      "id": "109",
+      "name": "eveniet ut similique accusantium qui dignissimos",
+      "email": "Gideon@amina.name",
+      "body": "aliquid qui dolorem deserunt aperiam natus corporis eligendi neque\nat et sunt aut qui\nillum repellat qui excepturi laborum facilis aut omnis consequatur\net aut optio ipsa nisi enim"
+    },
+    {
+      "postId": 22,
+      "id": "110",
+      "name": "sint est odit officiis similique aut corrupti quas autem",
+      "email": "Cassidy@maribel.io",
+      "body": "cum sequi in eligendi id eaque\ndolores accusamus dolorem eum est voluptatem quisquam tempore\nin voluptas enim voluptatem asperiores voluptatibus\neius quo quos quasi voluptas earum ut necessitatibus"
+    },
+    {
+      "postId": 23,
+      "id": "111",
+      "name": "possimus facilis deleniti nemo atque voluptate",
+      "email": "Stefan.Crist@duane.ca",
+      "body": "ullam autem et\naccusantium quod sequi similique soluta explicabo ipsa\neius ratione quisquam sed et excepturi occaecati pariatur\nmolestiae ut reiciendis eum voluptatem sed"
+    },
+    {
+      "postId": 23,
+      "id": "112",
+      "name": "dolore aut aspernatur est voluptate quia ipsam",
+      "email": "Aniyah.Ortiz@monte.me",
+      "body": "ut tempora deleniti quo molestiae eveniet provident earum occaecati\nest nesciunt ut pariatur ipsa voluptas voluptatem aperiam\nqui deleniti quibusdam voluptas molestiae facilis id iusto similique\ntempora aut qui"
+    },
+    {
+      "postId": 24,
+      "id": "117",
+      "name": "incidunt quae optio quam corporis iste deleniti accusantium vero",
+      "email": "Danika.Dicki@mekhi.biz",
+      "body": "doloribus esse necessitatibus qui eos et ut est saepe\nsed rerum tempore est ut\nquisquam et eligendi accusantium\ncommodi non doloribus"
+    },
+    {
+      "postId": 24,
+      "id": "118",
+      "name": "quisquam laborum reiciendis aut",
+      "email": "Alessandra.Nitzsche@stephania.us",
+      "body": "repudiandae aliquam maxime cupiditate consequatur id\nquas error repellendus\ntotam officia dolorem beatae natus cum exercitationem\nasperiores dolor ea"
+    }
+  ],
+  "albums": [
+    {
+      "userId": 1,
+      "id": "9",
+      "title": "saepe unde necessitatibus rem"
+    },
+    {
+      "userId": 1,
+      "id": "10",
+      "title": "distinctio laborum qui"
+    },
+    {
+      "userId": 2,
+      "id": "11",
+      "title": "quam nostrum impedit mollitia quod et dolor"
+    },
+    {
+      "userId": 2,
+      "id": "12",
+      "title": "consequatur autem doloribus natus consectetur"
+    },
+    {
+      "userId": 3,
+      "id": "29",
+      "title": "inventore ut quasi magnam itaque est fugit"
+    },
+    {
+      "userId": 3,
+      "id": "30",
+      "title": "tempora assumenda et similique odit distinctio error"
+    }
+  ],
+  "photos": [
+    {
+      "albumId": 9,
+      "id": "403",
+      "title": "consequatur at voluptatibus",
+      "url": "https://via.placeholder.com/600/85acb6",
+      "thumbnailUrl": "https://via.placeholder.com/150/85acb6"
+    },
+    {
+      "albumId": 9,
+      "id": "404",
+      "title": "voluptate reiciendis aliquid qui neque",
+      "url": "https://via.placeholder.com/600/eee79f",
+      "thumbnailUrl": "https://via.placeholder.com/150/eee79f"
+    },
+    {
+      "albumId": 9,
+      "id": "405",
+      "title": "laudantium soluta quaerat rerum numquam in pariatur est voluptas",
+      "url": "https://via.placeholder.com/600/61f9b6",
+      "thumbnailUrl": "https://via.placeholder.com/150/61f9b6"
+    },
+    {
+      "albumId": 10,
+      "id": "498",
+      "title": "enim quis quisquam quae",
+      "url": "https://via.placeholder.com/600/2042e3",
+      "thumbnailUrl": "https://via.placeholder.com/150/2042e3"
+    },
+    {
+      "albumId": 10,
+      "id": "499",
+      "title": "commodi dolores magni eligendi quidem cupiditate sunt eius quasi",
+      "url": "/pictures/5ca7c5.jpg",
+      "thumbnailUrl": "/pictures/5ca7c5.jpg"
+    },
+    {
+      "albumId": 10,
+      "id": "500",
+      "title": "eum architecto saepe qui nobis ea aut",
+      "url": "/pictures/7b835f.jpg",
+      "thumbnailUrl": "/pictures/7b835f.jpg"
+    },
+    {
+      "albumId": 11,
+      "id": "501",
+      "title": "asperiores exercitationem voluptates qui amet quae necessitatibus facere",
+      "url": "/pictures/42e1cc.jpg",
+      "thumbnailUrl": "/pictures/42e1cc.jpg"
+    },
+    {
+      "albumId": 11,
+      "id": "502",
+      "title": "omnis qui sit et",
+      "url": "/pictures/138a94.jpg",
+      "thumbnailUrl": "/pictures/138a94.jpg"
+    },
+    {
+      "albumId": 11,
+      "id": "503",
+      "title": "modi voluptas fugiat eos",
+      "url": "/pictures/32370f.jpg",
+      "thumbnailUrl": "/pictures/32370f.jpg"
+    },
+    {
+      "albumId": 12,
+      "id": "551",
+      "title": "eveniet debitis nihil",
+      "url": "https://via.placeholder.com/600/21e334",
+      "thumbnailUrl": "https://via.placeholder.com/150/21e334"
+    },
+    {
+      "albumId": 12,
+      "id": "552",
+      "title": "odit culpa optio nesciunt",
+      "url": "https://via.placeholder.com/600/b56655",
+      "thumbnailUrl": "https://via.placeholder.com/150/b56655"
+    },
+    {
+      "albumId": 12,
+      "id": "553",
+      "title": "doloribus illo aperiam ut ducimus",
+      "url": "https://via.placeholder.com/600/6f666f",
+      "thumbnailUrl": "https://via.placeholder.com/150/6f666f"
+    },
+    {
+      "albumId": 29,
+      "id": "1448",
+      "title": "delectus rerum sed explicabo voluptas natus similique quasi",
+      "url": "https://via.placeholder.com/600/99d25",
+      "thumbnailUrl": "https://via.placeholder.com/150/99d25"
+    },
+    {
+      "albumId": 29,
+      "id": "1449",
+      "title": "ipsa nostrum qui sit suscipit delectus in id",
+      "url": "https://via.placeholder.com/600/c54249",
+      "thumbnailUrl": "https://via.placeholder.com/150/c54249"
+    },
+    {
+      "albumId": 29,
+      "id": "1450",
+      "title": "distinctio ut iure deleniti voluptas in delectus",
+      "url": "https://via.placeholder.com/600/e021ae",
+      "thumbnailUrl": "https://via.placeholder.com/150/e021ae"
+    },
+    {
+      "albumId": 30,
+      "id": "1451",
+      "title": "fuga omnis nam distinctio voluptate sunt nobis voluptas",
+      "url": "https://via.placeholder.com/600/3b54e2",
+      "thumbnailUrl": "https://via.placeholder.com/150/3b54e2"
+    },
+    {
+      "albumId": 30,
+      "id": "1452",
+      "title": "perspiciatis soluta enim eaque enim magni culpa assumenda beatae",
+      "url": "https://via.placeholder.com/600/981b38",
+      "thumbnailUrl": "https://via.placeholder.com/150/981b38"
+    },
+    {
+      "albumId": 30,
+      "id": "1453",
+      "title": "omnis natus quos a totam",
+      "url": "https://via.placeholder.com/600/260497",
+      "thumbnailUrl": "https://via.placeholder.com/150/260497"
+    }
+  ],
+  "todos": [
+    {
+      "userId": 1,
+      "id": "18",
+      "title": "dolorum est consequatur ea mollitia in culpa",
+      "completed": false
+    },
+    {
+      "userId": 1,
+      "id": "19",
+      "title": "molestiae ipsa aut voluptatibus pariatur dolor nihil",
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "id": "20",
+      "title": "ullam nobis libero sapiente ad optio sint",
+      "completed": true
+    },
+    {
+      "userId": 2,
+      "id": "21",
+      "title": "suscipit repellat esse quibusdam voluptatem incidunt",
+      "completed": false
+    },
+    {
+      "userId": 2,
+      "id": "22",
+      "title": "distinctio vitae autem nihil ut molestias quo",
+      "completed": true
+    },
+    {
+      "userId": 2,
+      "id": "23",
+      "title": "et itaque necessitatibus maxime molestiae qui quas velit",
+      "completed": false
+    },
+    {
+      "userId": 3,
+      "id": "41",
+      "title": "aliquid amet impedit consequatur aspernatur placeat eaque fugiat suscipit",
+      "completed": false
+    },
+    {
+      "userId": 3,
+      "id": "42",
+      "title": "rerum perferendis error quia ut eveniet",
+      "completed": false
+    },
+    {
+      "userId": 3,
+      "id": "43",
+      "title": "tempore ut sint quis recusandae",
+      "completed": true
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Leanne Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz",
+      "address": {
+        "street": "Kulas Light",
+        "suite": "Apt. 556",
+        "city": "Gwenborough",
+        "zipcode": "92998-3874",
+        "geo": {
+          "lat": "-37.3159",
+          "lng": "81.1496"
+        }
+      },
+      "phone": "1-770-736-8031 x56442",
+      "website": "hildegard.org",
+      "company": {
+        "name": "Romaguera-Crona",
+        "catchPhrase": "Multi-layered client-server neural-net",
+        "bs": "harness real-time e-markets"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Ervin Howell",
+      "username": "Antonette",
+      "email": "Shanna@melissa.tv",
+      "address": {
+        "street": "Victor Plains",
+        "suite": "Suite 879",
+        "city": "Wisokyburgh",
+        "zipcode": "90566-7771",
+        "geo": {
+          "lat": "-43.9509",
+          "lng": "-34.4618"
+        }
+      },
+      "phone": "010-692-6593 x09125",
+      "website": "anastasia.net",
+      "company": {
+        "name": "Deckow-Crist",
+        "catchPhrase": "Proactive didactic contingency",
+        "bs": "synergize scalable supply-chains"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Clementine Bauch",
+      "username": "Samantha",
+      "email": "Nathan@yesenia.net",
+      "address": {
+        "street": "Douglas Extension",
+        "suite": "Suite 847",
+        "city": "McKenziehaven",
+        "zipcode": "59590-4157",
+        "geo": {
+          "lat": "-68.6102",
+          "lng": "-47.0653"
+        }
+      },
+      "phone": "1-463-123-4447",
+      "website": "ramiro.info",
+      "company": {
+        "name": "Romaguera-Jacobson",
+        "catchPhrase": "Face to face bifurcated interface",
+        "bs": "e-enable strategic applications"
+      }
+    }
+  ]
+}
