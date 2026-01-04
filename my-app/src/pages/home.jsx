@@ -4,12 +4,8 @@ import '../styles/pages.css';
 import Header from '../components/header';
 
 function Home() {
-    const user = JSON.parse(localStorage.getItem("user"));
-
     return (
-        <div>
-            <Header />
-        </div>
+        <Header />
     );
 }
 export default Home;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import '../styles/pages.css';
+import { registerUser } from "../api/login-register"; 
 
 function CompleteProfile() {
   const location = useLocation();
@@ -49,17 +50,12 @@ function CompleteProfile() {
     };
 
     try {
-      const res = await fetch("http://localhost:3001/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newUser)
-      });
-
-      const savedUser = await res.json();
+      // שימוש בפונקציה חיצונית
+      const savedUser = await registerUser(newUser);
 
       // שמירת המשתמש ב-LocalStorage והעברה לעמוד Home
       localStorage.setItem("user", JSON.stringify(savedUser));
-      navigate("/home");
+      navigate(`/users/${savedUser.id}/home`);
 
     } catch (err) {
       console.error(err);
