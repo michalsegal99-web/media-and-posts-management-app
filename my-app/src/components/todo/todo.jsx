@@ -1,5 +1,5 @@
 // src/components/todo.jsx
-import EditableField from "./editable-field";
+import EditableField from "../editable-field";
 
 function Todo({ todo, deleteTodo, updateTodo }) {
     

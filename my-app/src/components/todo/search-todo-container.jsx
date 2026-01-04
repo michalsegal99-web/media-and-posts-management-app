@@ -1,10 +1,10 @@
-// components/SearchContainer.jsx
+// components/SearchTodoContainer.jsx
 import { useState } from "react";
-import SearchByTitle from "./search-by-title";
-import SearchById from "./search-by-id";
-import SearchByCompleted from "./search-by-completed";
+import SearchByTitle from "../search/search-by-title";
+import SearchById from "../search/search-by-id";
+import SearchByCompleted from "../search/search-by-completed";
 
-function SearchContainer({ setSearch, search, searchCriterion, setSearchCriterion }) {
+function SearchTodoContainer({ setSearch, search, searchCriterion, setSearchCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
 
     // פונקציה לבחירת סוג החיפוש
@@ -50,4 +50,4 @@ function SearchContainer({ setSearch, search, searchCriterion, setSearchCriterio
     );
 }
 
-export default SearchContainer;
+export default SearchTodoContainer;

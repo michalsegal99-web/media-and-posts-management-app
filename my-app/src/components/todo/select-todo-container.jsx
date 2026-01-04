@@ -1,9 +1,9 @@
 import { useState } from "react";
-import SelectById from "./select-by-id";
-import SelectByTitle from "./select-by-title";
-import SelectByCompleted from "./select-by-complited";
+import SelectById from "../select/select-by-id";
+import SelectByTitle from "../select/select-by-title";
+import SelectByCompleted from "../select/select-by-complited";
 
-function SelectContainer({ setSelectCriterion }) {
+function SelectTodoContainer({ setSelectCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
 
     const toggleMenu = () => setIsOpen(!isOpen);
@@ -42,4 +42,4 @@ function SelectContainer({ setSelectCriterion }) {
     );
 }
 
-export default SelectContainer;
+export default SelectTodoContainer;
