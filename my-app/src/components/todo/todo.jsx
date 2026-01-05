@@ -1,5 +1,6 @@
 // src/components/todo.jsx
-import EditableField from "../editable-field";
+import EditableField from "../shared/editable-field";
+import DeleteButton from "../shared/delete-button";
 
 function Todo({ todo, deleteTodo, updateTodo }) {
     
@@ -47,19 +48,7 @@ function Todo({ todo, deleteTodo, updateTodo }) {
                 style={{ cursor: "pointer", width: "18px", height: "18px" }}
             />
 
-            <button 
-                onClick={handleDelete}
-                style={{
-                    backgroundColor: "#ef4444",
-                    color: "white",
-                    border: "none",
-                    padding: "5px 10px",
-                    borderRadius: "4px",
-                    cursor: "pointer"
-                }}
-            >
-                Delete
-            </button>
+            <DeleteButton handleDelete={handleDelete}/>
         </div>
     );
 }
