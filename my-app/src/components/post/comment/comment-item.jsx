@@ -1,4 +1,5 @@
-import EditableField from "../../editable-field";
+import EditableField from "../../shared/editable-field";
+import DeleteButton from "../../shared/delete-button";
 
 function CommentItem({ comment, isOwner, onUpdate, onDelete }) {
     return (
@@ -29,16 +30,7 @@ function CommentItem({ comment, isOwner, onUpdate, onDelete }) {
 
                 {/* כפתור מחיקה - רק לבעלים */}
                 {isOwner && (
-                    <button 
-                        onClick={() => onDelete(comment.id, comment.email)}
-                        style={{ 
-                            background: "none", border: "none", color: "#ef4444", 
-                            cursor: "pointer", fontSize: "1.2rem", lineHeight: "1" 
-                        }}
-                        title="Delete"
-                    >
-                        ×
-                    </button>
+                    <DeleteButton handleDelete={() => onDelete(comment.id, comment.email)}/>
                 )}
             </div>
         </li>
