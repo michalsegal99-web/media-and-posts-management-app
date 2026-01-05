@@ -1,7 +1,7 @@
 // src/pages/posts.jsx
 import { useState, useEffect } from "react"; // הוספת React Hooks
 import { useParams } from "react-router-dom";
-import Header from '../components/header';
+import Header from '../components/shared/header';
 
 // ייבוא קומפוננטות UI
 import PostsList from "../components/post/post-list";

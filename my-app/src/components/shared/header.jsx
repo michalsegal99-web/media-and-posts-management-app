@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
 import Info from './info';
 import Remote_button from './remote-button';
-import Logout_button from './logout-button';
-import '../styles/header.css';
+import Logout_button from '../logout-button';
+import '../../styles/header.css';
 
 function Header() {
     const { userId } = useParams();

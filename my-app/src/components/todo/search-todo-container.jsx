@@ -1,8 +1,8 @@
 // components/SearchTodoContainer.jsx
 import { useState } from "react";
-import SearchByTitle from "../search/search-by-title";
-import SearchById from "../search/search-by-id";
-import SearchByCompleted from "../search/search-by-completed";
+import SearchByTitle from "../shared/search/search-by-title";
+import SearchById from "../shared/search/search-by-id";
+import SearchByCompleted from "../shared/search/search-by-completed";
 
 function SearchTodoContainer({ setSearch, search, searchCriterion, setSearchCriterion }) {
     const [isOpen, setIsOpen] = useState(false);

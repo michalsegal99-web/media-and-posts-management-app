@@ -1,5 +1,5 @@
 import { useState } from "react";
-import '../styles/info.css';
+import '../../styles/info.css';
 
 function Info() {
   const [isOpen, setIsOpen] = useState(false);

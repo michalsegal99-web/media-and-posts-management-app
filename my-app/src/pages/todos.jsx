@@ -7,7 +7,7 @@ import TodoList from "../components/todo/todos-list";
 import SelectTodoContainer from "../components/todo/select-todo-container";
 import SearchTodoContainer from "../components/todo/search-todo-container";
 import AddTodo from "../components/todo/add-todo";
-import Header from '../components/header';
+import Header from '../components/shared/header';
 import TodosActions from "../components/todo/todos-actions";
 
 // מייבאים את פונקציות ה-API ישירות לכאן במקום להוק

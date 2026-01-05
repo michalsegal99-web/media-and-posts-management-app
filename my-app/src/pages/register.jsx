@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import '../styles/pages.css';
 import Login_signin_form from '../components/login-signin-form';
-import Remote_button from '../components/remote-button';
+import Remote_button from '../components/shared/remote-button';
 import { loginUser} from "../api/login-register";
 
 function Register() {

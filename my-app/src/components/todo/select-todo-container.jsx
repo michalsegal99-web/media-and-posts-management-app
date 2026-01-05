@@ -1,7 +1,7 @@
 import { useState } from "react";
-import SelectById from "../select/select-by-id";
-import SelectByTitle from "../select/select-by-title";
-import SelectByCompleted from "../select/select-by-complited";
+import SelectById from "../shared/select/select-by-id";
+import SelectByTitle from "../shared/select/select-by-title";
+import SelectByCompleted from "../shared/select/select-by-complited";
 
 function SelectTodoContainer({ setSelectCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
