@@ -1,6 +1,7 @@
 import { useState } from "react";
-import EditableField from "../editable-field";
+import EditableField from "../shared/editable-field";
 import CommentsSection from "./comment/comment-section";
+import DeleteButton from "../shared/delete-button";
 
 function Post({ post, deletePost, updatePost, activeUserId }) {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -37,7 +38,7 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
                  
                 {/* כפתור מחיקה - מוצג רק לבעלים */}
                 {isOwner && (
-                    <button onClick={() => deletePost(post.id)} style={{ color: "red", marginLeft: "5px" }}>X</button>
+                    <DeleteButton handleDelete={() => deletePost(post.id)}/>
                 )}
             </div>
 
