@@ -14,7 +14,7 @@ function AlbumDetails() {
     
     // Pagination
     const [page, setPage] = useState(0); 
-    const LIMIT = 10; 
+    const LIMIT = 7; 
     const [hasMore, setHasMore] = useState(true);
 
     // 1. טעינת תמונות
