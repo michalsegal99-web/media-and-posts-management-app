@@ -16,7 +16,9 @@ function Remote_button({ name, userId }) {
       return;
     }
 
-    navigate(`/users/${userId}/${name}`);
+    // --- התיקון כאן ---
+    // הוספנו את /home/ לנתיב כדי שיתאים ל-App.jsx
+    navigate(`/users/${userId}/home/${name}`);
   };
 
   return <button onClick={handleClick}>{name}</button>;

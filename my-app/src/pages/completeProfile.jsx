@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import '../styles/pages.css';
-import { registerUser } from "../api/login-register"; 
+import { registerUser } from "../api/users";
+import { useUser } from "../context/user-context"; 
 
 function CompleteProfile() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { login } = useUser();
   const { username, password } = location.state || {};
 
   const [fullName, setFullName] = useState("");
@@ -53,8 +55,8 @@ function CompleteProfile() {
       // שימוש בפונקציה חיצונית
       const savedUser = await registerUser(newUser);
 
-      // שמירת המשתמש ב-LocalStorage והעברה לעמוד Home
-      localStorage.setItem("user", JSON.stringify(savedUser));
+      // שמירת המשתמש ב-Context והעברה לעמוד Home
+      login(savedUser);
       navigate(`/users/${savedUser.id}/home`);
 
     } catch (err) {

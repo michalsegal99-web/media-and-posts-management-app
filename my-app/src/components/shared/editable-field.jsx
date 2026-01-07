@@ -1,70 +1,94 @@
-// src/components/EditableField.jsx
 import { useState } from "react";
 
-function EditableField({ value, onSave, inputType = "input" }) {
+function EditableField({ value, onSave }) {
     const [isEditing, setIsEditing] = useState(false);
     const [tempValue, setTempValue] = useState(value);
 
-    // התחלת עריכה
-    const handleEditClick = () => {
+    const handleSave = (e) => {
+        // מונע מהקליק לעבור לאלמנטים מתחת (חשוב מאוד בתוך כרטיסיות!)
+        e.preventDefault(); 
+        e.stopPropagation(); 
+        
+        onSave(tempValue);
+        setIsEditing(false);
+    };
+
+    const handleCancel = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setTempValue(value);
+        setIsEditing(false);
+    };
+
+    const startEditing = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         setIsEditing(true);
-        setTempValue(value); // מאתחלים לערך הנוכחי
     };
 
-    // ביטול עריכה
-    const handleCancel = () => {
-        setIsEditing(false);
-        setTempValue(value); // חוזרים לערך המקורי
+    const handleClickInput = (e) => {
+        // מאפשר הקלדה בלי שהדף יקפוץ
+        e.preventDefault();
+        e.stopPropagation();
     };
 
-    // שמירה
-    const handleSaveClick = () => {
-        if (tempValue.trim() !== "") {
-            onSave(tempValue); // שולחים לאבא את המידע החדש
-        }
-        setIsEditing(false);
-    };
-
-    // תצוגה במצב "צפייה" (לא עריכה)
-    if (!isEditing) {
+    if (isEditing) {
         return (
-            <div style={{ display: "flex", gap: "10px", alignItems: "center", flex: 1 }}>
-                <span style={{ flex: 1 }}>{value}</span>
-                <button 
-                    onClick={handleEditClick}
-                    style={{ backgroundColor: "#3b82f6", color: "white", border: "none", padding: "5px 10px", borderRadius: "4px", cursor: "pointer" }}
-                >
-                    Edit
-                </button>
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", width: "100%" }}>
+                {/* שדה הקלט */}
+                <input 
+                    type="text" 
+                    value={tempValue} 
+                    onChange={(e) => setTempValue(e.target.value)}
+                    onClick={handleClickInput} // חשוב למניעת גרירת הלינק
+                    style={{ 
+                        width: "100%", 
+                        padding: "5px", 
+                        boxSizing: "border-box", // שומר שהמסגרת לא תגדיל את הרוחב
+                        borderRadius: "4px",
+                        border: "1px solid #3b82f6"
+                    }}
+                    autoFocus
+                />
+                
+                {/* כפתורים בשורה נפרדת */}
+                <div style={{ display: "flex", gap: "5px", justifyContent: "flex-end" }}>
+                    <button 
+                        onClick={handleSave}
+                        style={{ 
+                            background: "#22c55e", color: "white", border: "none", 
+                            padding: "4px 8px", borderRadius: "4px", cursor: "pointer", fontSize: "0.8rem"
+                        }}
+                    >
+                        ✓ Save
+                    </button>
+                    <button 
+                        onClick={handleCancel}
+                        style={{ 
+                            background: "#ef4444", color: "white", border: "none", 
+                            padding: "4px 8px", borderRadius: "4px", cursor: "pointer", fontSize: "0.8rem"
+                        }}
+                    >
+                        ✕ Cancel
+                    </button>
+                </div>
             </div>
         );
     }
 
-    // תצוגה במצב "עריכה"
+    // מצב תצוגה רגיל
     return (
-        <div style={{ display: "flex", gap: "5px", alignItems: "center", flex: 1 }}>
-            {/* בדיקה האם להציג שורה אחת או תיבת טקסט גדולה */}
-            {inputType === "textarea" ? (
-                <textarea 
-                    value={tempValue}
-                    onChange={(e) => setTempValue(e.target.value)}
-                    style={{ flex: 1, padding: "5px" }}
-                />
-            ) : (
-                <input 
-                    type="text" 
-                    value={tempValue}
-                    onChange={(e) => setTempValue(e.target.value)}
-                    style={{ flex: 1, padding: "5px" }}
-                />
-            )}
-
-            <button onClick={handleSaveClick} style={{ backgroundColor: "#22c55e", color: "white", border: "none", padding: "5px", borderRadius: "4px", cursor: "pointer" }}>
-                Save
-            </button>
-            <button onClick={handleCancel} style={{ backgroundColor: "#9ca3af", color: "white", border: "none", padding: "5px", borderRadius: "4px", cursor: "pointer" }}>
-                Cancel
-            </button>
+        <div 
+            onClick={startEditing} 
+            title="Click to edit"
+            style={{ 
+                cursor: "pointer", 
+                borderBottom: "1px dashed #ccc", // רמז ויזואלי שאפשר לערוך
+                display: "inline-block",
+                minWidth: "20px"
+            }}
+        >
+            {value}
         </div>
     );
 }

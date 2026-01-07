@@ -8,3 +8,7 @@ export async function loginUser(username) {
 export async function registerUser(userData) {
   return post("/users", userData);
 }
+
+export async function getUserById(userId) {
+  return get(`/users/${userId}`);
+}

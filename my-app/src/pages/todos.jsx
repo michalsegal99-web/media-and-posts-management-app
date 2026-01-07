@@ -1,22 +1,21 @@
-// src/pages/todos.jsx
-import { useState, useEffect } from "react"; // הוספנו את ה-hooks של ריאקט ישירות
-import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useUser } from "../context/user-context"; // 1. ייבוא הקונטקסט
 
-// ייבוא הקומפוננטות
+// ייבוא קומפוננטות UI
 import TodoList from "../components/todo/todos-list";
-import SelectTodoContainer from "../components/todo/select-todo-container";
+import AddTodo from "../components/todo/add-todo"; // הקומפוננטה ששלחת
 import SearchTodoContainer from "../components/todo/search-todo-container";
-import AddTodo from "../components/todo/add-todo";
-import Header from '../components/shared/header';
-import TodosActions from "../components/todo/todos-actions";
+import SelectTodoContainer from "../components/todo/select-todo-container";
 
-// מייבאים את פונקציות ה-API ישירות לכאן במקום להוק
+// ייבוא פונקציות ה-API
 import { getTodosByUser, addTodo, deleteTodo, updateTodo } from "../api/todos";
 
 function Todos() {
-    const { userId } = useParams();
+    // 2. שליפת המשתמש מהקונטקסט
+    const { user } = useUser();
+    const userId = user ? user.id : null;
 
-    // --- State Variables (הועתק מההוק) ---
+    // --- State ---
     const [todos, setTodos] = useState([]);
     const [search, setSearch] = useState("");
     const [searchCriterion, setSearchCriterion] = useState('title');
@@ -24,16 +23,16 @@ function Todos() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    // --- 1. Load Data (GET) ---
+    // --- 1. Load Data ---
     useEffect(() => {
         async function loadData() {
+            if (!userId) return;
+
             setLoading(true);
             try {
-                if (userId) {
-                    const data = await getTodosByUser(userId);
-                    setTodos(data);
-                    setError(null);
-                }
+                const data = await getTodosByUser(userId);
+                setTodos(data);
+                setError(null);
             } catch (err) {
                 console.error("Error loading todos:", err);
                 setError("Failed to load todos");
@@ -44,10 +43,15 @@ function Todos() {
         loadData();
     }, [userId]);
 
-    // --- 2. Add Todo (POST) ---
+    // --- 2. Add Todo ---
     const handleAdd = async (newTitle) => {
+        if (!userId) {
+            alert("You must be logged in.");
+            return;
+        }
+
         const newTodoData = {
-            userId: Number(userId),
+            userId: userId,
             title: newTitle,
             completed: false
         };
@@ -61,7 +65,7 @@ function Todos() {
         }
     };
 
-    // --- 3. Remove Todo (DELETE) ---
+    // --- 3. Remove Todo ---
     const handleRemove = async (id) => {
         try {
             await deleteTodo(id);
@@ -72,7 +76,7 @@ function Todos() {
         }
     };
 
-    // --- 4. Update Todo (PUT) ---
+    // --- 4. Update Todo ---
     const handleUpdate = async (id, updatedFields) => {
         try {
             const oldTodo = todos.find(t => t.id === id);
@@ -112,24 +116,33 @@ function Todos() {
             return 0;
         });
 
-    // --- Render (JSX) ---
+    // --- Render ---
     return (
         <div style={{ padding: "20px" }}>
-            <Header />
             <h1>Todos Management (User {userId})</h1>
 
             {loading && <p>Loading...</p>}
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
-            <TodosActions
-                search={search}
-                setSearch={setSearch}
-                searchCriterion={searchCriterion}
-                setSearchCriterion={setSearchCriterion}
-                setSelectCriterion={setSelectCriterion}
-                handleAdd={handleAdd}
-            />
+            {/* אזור הבקרה: חיפוש ומיון */}
+            <div className="controls" style={{ 
+                marginBottom: "20px", display: "flex", gap: "20px", 
+                alignItems: "center", flexWrap: "wrap", borderBottom: "1px solid #eee", paddingBottom: "20px"
+            }}>
+                <SearchTodoContainer 
+                    search={search} 
+                    setSearch={setSearch}
+                    searchCriterion={searchCriterion}
+                    setSearchCriterion={setSearchCriterion}
+                />
 
+                <SelectTodoContainer setSelectCriterion={setSelectCriterion} />
+            </div>
+
+            {/* שימוש ישיר בקומפוננטה ששלחת */}
+            <AddTodo onAdd={handleAdd} />
+
+            {/* רשימת המשימות */}
             <TodoList
                 todos={processedTodos}
                 deleteTodo={handleRemove}
