@@ -1,29 +1,20 @@
 import { Link } from "react-router-dom";
 import EditableField from "../shared/editable-field"; // ודאי נתיב
+import '../../styles/albums/album.css';
 
 function Album({ album, onUpdate }) {
     return (
-        <Link 
-            to={`${album.id}`} 
-            style={{ 
-                display: "block",
-                padding: "20px", 
-                border: "1px solid #e5e7eb", 
-                borderRadius: "8px",
-                textDecoration: "none", 
-                color: "inherit", 
-                backgroundColor: "#fff",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-                position: "relative" // חשוב
-            }}
+        <Link
+            to={`${album.id}`}
+            className="album-link"
         >
-            <div style={{ fontWeight: "bold", color: "#3b82f6", marginBottom: "8px" }}>
+            <div className="album-id">
                 Album #{album.id}
             </div>
-            
-            <div style={{ fontSize: "1.1rem" }}>
+
+            <div className="album-title">
                 {/* שימוש בקומפוננטת העריכה */}
-                <EditableField 
+                <EditableField
                     value={album.title}
                     onSave={(newTitle) => onUpdate(album.id, newTitle)}
                 />

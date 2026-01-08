@@ -1,4 +1,5 @@
-import EditableField from "../../shared/editable-field"; 
+import EditableField from "../../shared/editable-field";
+import '../../../styles/albums/photo.css'; 
 
 function Photo({ photo, onUpdate, onDelete }) {
     
@@ -14,23 +15,23 @@ function Photo({ photo, onUpdate, onDelete }) {
     };
 
     return (
-        <div style={{ border: "1px solid #e5e7eb", borderRadius: "8px", overflow: "hidden", backgroundColor: "white", display: "flex", flexDirection: "column" }}>
+        <div className="photo">
             
             {/* תמונה */}
-            <div style={{ height: "150px", overflow: "hidden", backgroundColor: "#eee" }}>
+            <div className="photo-image-container">
                 <img 
                     src={photo.thumbnailUrl} 
                     alt={photo.title} 
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    className="photo-image"
                     onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/150?text=No+Image"; }} 
                 />
             </div>
 
-            <div style={{ padding: "10px", flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="photo-content">
                 
                 {/* 1. עריכת כותרת */}
-                <div style={{ fontSize: "0.9rem" }}>
-                    <span style={{fontWeight: "bold", display:"block", fontSize:"0.7rem", color: "#888"}}>Title:</span>
+                <div className="photo-field">
+                    <span className="photo-field-label">Title:</span>
                     <EditableField 
                         value={photo.title} 
                         onSave={(val) => handleFieldUpdate('title', val)} 
@@ -38,8 +39,8 @@ function Photo({ photo, onUpdate, onDelete }) {
                 </div>
 
                 {/* 2. עריכת URL */}
-                <div style={{ fontSize: "0.8rem", wordBreak: "break-all" }}>
-                    <span style={{fontWeight: "bold", display:"block", fontSize:"0.7rem", color: "#888"}}>Image URL:</span>
+                <div className="photo-url-field">
+                    <span className="photo-field-label">Image URL:</span>
                     <EditableField 
                         value={photo.thumbnailUrl} 
                         onSave={(val) => handleFieldUpdate('thumbnailUrl', val)} 
@@ -48,7 +49,7 @@ function Photo({ photo, onUpdate, onDelete }) {
 
                 <button 
                     onClick={() => onDelete(photo.id)}
-                    style={{ backgroundColor: "#fee2e2", color: "#ef4444", border: "none", padding: "5px", borderRadius: "4px", cursor: "pointer", marginTop: "auto" }}
+                    className="photo-delete-btn"
                 >
                     Delete
                 </button>

@@ -1,0 +1,30 @@
+/* COMMENT SECTION COMPONENT */
+.comment-section {
+  margin-top: 15px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 15px;
+  background-color: #fff;
+}
+
+.comment-section h4 {
+  margin: 0 0 10px 0;
+  color: var(--text-color);
+}
+
+.comment-section-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.comment-section-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comment-section-empty {
+  color: gray;
+  margin: 10px 0;
+}

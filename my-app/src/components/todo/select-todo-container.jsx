@@ -2,6 +2,7 @@ import { useState } from "react";
 import SelectById from "../shared/select/select-by-id";
 import SelectByTitle from "../shared/select/select-by-title";
 import SelectByCompleted from "../shared/select/select-by-complited";
+import '../../styles/todos/select-todo-container.css';
 
 function SelectTodoContainer({ setSelectCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -15,24 +16,15 @@ function SelectTodoContainer({ setSelectCriterion }) {
     };
 
     return (
-        <div style={{ position: "relative", display: "inline-block" }}>
+        <div className="select-todo-container">
             {/* הכפתור הראשי */}
-            <button onClick={toggleMenu}>
+            <button onClick={toggleMenu} className="select-todo-button">
                 מיין לפי {isOpen ? "▲" : "▼"}
             </button>
 
             {/* רשימת האפשרויות - מוצגת רק אם isOpen הוא true */}
             {isOpen && (
-                <div style={{
-                    position: "absolute",
-                    top: "100%",
-                    left: 0,
-                    border: "1px solid black",
-                    backgroundColor: "white",
-                    zIndex: 10,
-                    display: "flex",
-                    flexDirection: "column"
-                }}>
+                <div className="select-todo-menu">
                     <SelectById onSelect={() => handleSelection('id')} />
                     <SelectByTitle onSelect={() => handleSelection('title')} />
                     <SelectByCompleted onSelect={() => handleSelection('completed')} />

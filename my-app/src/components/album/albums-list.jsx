@@ -1,10 +1,11 @@
 import Album from "./album";
+import '../../styles/albums/albums-list.css';
 
 function AlbumsList({ albums, onUpdateAlbum }) { // הוספנו prop
-    if (!albums || albums.length === 0) return <p>No albums.</p>;
+    if (!albums || albums.length === 0) return <p className="albums-list-empty">No albums.</p>;
 
     return (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "20px" }}>
+        <div className="albums-list">
             {albums.map((album) => (
                 <Album 
                     key={album.id} 

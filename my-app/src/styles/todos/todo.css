@@ -1,0 +1,37 @@
+/* TODO COMPONENT */
+.todo-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: white;
+  transition: background-color 0.2s ease;
+}
+
+.todo-item-completed {
+  background-color: #f9fafb;
+}
+
+.todo-item-id {
+  color: #888;
+  font-size: 0.9em;
+  flex-shrink: 0;
+}
+
+.todo-item-id b {
+  font-weight: bold;
+}
+
+.todo-item-title {
+  flex: 1;
+}
+
+.todo-item-checkbox {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}

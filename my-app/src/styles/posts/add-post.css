@@ -1,0 +1,80 @@
+/* ADD POST COMPONENT */
+.add-post-button {
+  padding: 10px 20px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background-color 0.2s ease;
+}
+
+.add-post-button:hover {
+  background-color: #2563eb;
+}
+
+.add-post-container {
+  border: 1px solid #e5e7eb;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  margin-bottom: 20px;
+}
+
+.add-post-title {
+  margin: 0 0 10px 0;
+}
+
+.add-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-post-input,
+.add-post-textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.add-post-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.add-post-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.add-post-submit {
+  padding: 8px 16px;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-post-submit:hover {
+  background-color: #16a34a;
+}
+
+.add-post-cancel {
+  padding: 8px 16px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-post-cancel:hover {
+  background-color: #dc2626;
+}

@@ -1,0 +1,10 @@
+/* POSTS ACTIONS COMPONENT */
+.posts-actions {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}

@@ -118,3 +118,19 @@ button {
 .close-button:hover {
   background-color: #d1d5db;
 }
+
+/* DELETE BUTTON */
+.delete-button {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #dc2626;
+}

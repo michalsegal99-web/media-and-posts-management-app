@@ -3,6 +3,7 @@ import { useState } from "react";
 import SearchByTitle from "../shared/search/search-by-title";
 import SearchById from "../shared/search/search-by-id";
 import SearchByCompleted from "../shared/search/search-by-completed";
+import '../../styles/todos/search-todo.css';
 
 function SearchTodoContainer({ setSearch, search, searchCriterion, setSearchCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -15,26 +16,16 @@ function SearchTodoContainer({ setSearch, search, searchCriterion, setSearchCrit
     };
 
     return (
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            
+        <div className="search-todo-container">
+
             {/* אזור התפריט לבחירת סוג החיפוש */}
-            <div style={{ position: "relative" }}>
+            <div className="search-todo-dropdown">
                 <button onClick={() => setIsOpen(!isOpen)}>
                     Search By: {searchCriterion} ▼
                 </button>
 
                 {isOpen && (
-                    <div style={{
-                        position: "absolute",
-                        top: "100%",
-                        left: 0,
-                        backgroundColor: "white",
-                        border: "1px solid #ccc",
-                        zIndex: 10,
-                        display: "flex",
-                        flexDirection: "column",
-                        width: "120px"
-                    }}>
+                    <div className="search-todo-menu">
                         <button onClick={() => handleSelectCriterion('title')}>Title</button>
                         <button onClick={() => handleSelectCriterion('id')}>ID</button>
                         <button onClick={() => handleSelectCriterion('completed')}>Completed</button>

@@ -1,0 +1,12 @@
+/* POST LIST COMPONENT */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.posts-list-empty {
+  text-align: center;
+  margin-top: 20px;
+  color: #888;
+}

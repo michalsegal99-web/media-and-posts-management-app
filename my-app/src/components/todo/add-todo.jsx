@@ -1,5 +1,6 @@
 // components/AddTodo.jsx
 import { useState } from "react";
+import '../../styles/todos/add-todo.css';
 
 function AddTodo({ onAdd }) {
     const [title, setTitle] = useState("");
@@ -13,16 +14,16 @@ function AddTodo({ onAdd }) {
     };
 
     return (
-        <div className="add-todo-container" style={{ marginTop: "20px", borderTop: "1px solid #eee", paddingTop: "10px" }}>
-            <form onSubmit={handleSubmit} style={{ display: "flex", gap: "10px" }}>
-                <input 
-                    type="text" 
-                    placeholder="Add new Todo..." 
+        <div className="add-todo-container">
+            <form onSubmit={handleSubmit} className="add-todo-form">
+                <input
+                    type="text"
+                    placeholder="Add new Todo..."
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    style={{ padding: "5px", flex: 1 }}
+                    className="add-todo-input"
                 />
-                <button type="submit" style={{ cursor: "pointer" }}>Add</button>
+                <button type="submit" className="add-todo-button">Add</button>
             </form>
         </div>
     );

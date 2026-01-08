@@ -1,15 +1,13 @@
 import SearchTodoContainer from "./search-todo-container";
 import SelectTodoContainer from "./select-todo-container";
 import AddTodo from "./add-todo";
+import '../../styles/todos/todos-actions.css';
 
 
 
 function TodosActions({search, setSearch, searchCriterion, setSearchCriterion, setSelectCriterion, handleAdd}) {
     return (
-        <div className="controls" style={{
-            marginBottom: "20px", display: "flex", gap: "20px",
-            alignItems: "center", flexWrap: "wrap", borderBottom: "1px solid #eee", paddingBottom: "20px"
-        }}>
+        <div className="todos-actions">
             <SearchTodoContainer
                 search={search}
                 setSearch={setSearch}

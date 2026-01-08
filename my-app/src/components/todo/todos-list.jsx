@@ -1,13 +1,15 @@
 // src/components/todos-list.jsx
 import Todo from "./todo";
+import '../../styles/todos/todos-list.css';
+
 function TodoList({ todos, deleteTodo, updateTodo }) {
   // אם הרשימה ריקה
   if (!todos || todos.length === 0) {
-      return <p style={{ color: "#888", textAlign: "center" }}>No todos found.</p>;
+      return <p className="todos-list-empty">No todos found.</p>;
   }
 
   return (
-    <div>
+    <div className="todos-list">
       {todos.map((todo) => (
         <Todo 
             key={todo.id} 

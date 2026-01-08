@@ -1,7 +1,9 @@
 // components/SelectByTitle.jsx
+import '../../../styles/select/select-by-title.css';
+
 function SelectByTitle({ onSelect }) {
     return (
-        <button onClick={onSelect} style={{ padding: "5px 10px", cursor: "pointer" }}>
+        <button onClick={onSelect} className="select-by-title">
             לפי כותרת (Title)
         </button>
     );

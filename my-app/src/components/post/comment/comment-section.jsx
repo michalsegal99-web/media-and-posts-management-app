@@ -9,6 +9,7 @@ import CommentItem from "./comment-item";
 import AddComment from "./add-comment";
 import SearchContainer from "../../../components/shared/search/search-general-container"; 
 import SelectContainer from "../../../components/shared/select/select-general-container";
+import '../../../styles/posts/comment-section.css';
 
 function CommentsSection({ postId, userId }) {
     // --- State Variables (הועתקו מההוק) ---
@@ -119,16 +120,11 @@ function CommentsSection({ postId, userId }) {
     if (loading) return <p>Loading comments...</p>;
 
     return (
-        <div style={{ 
-            marginTop: "15px", 
-            borderTop: "1px solid #e5e7eb", 
-            paddingTop: "15px",
-            backgroundColor: "#fff"
-        }}>
-            <h4 style={{ margin: "0 0 10px 0" }}>Comments</h4>
+        <div className="comment-section">
+            <h4>Comments</h4>
 
             {/* --- שימוש בקומפוננטות הגנריות לחיפוש ומיון --- */}
-            <div style={{ display: "flex", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
+            <div className="comment-section-controls">
                 <SearchContainer 
                     search={search}
                     setSearch={setSearch}
@@ -139,8 +135,8 @@ function CommentsSection({ postId, userId }) {
             </div>
 
             {/* --- רשימת התגובות --- */}
-            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {processedComments.length === 0 && <p style={{color: "gray"}}>No comments found.</p>}
+            <ul className="comment-section-list">
+                {processedComments.length === 0 && <p className="comment-section-empty">No comments found.</p>}
                 
                 {processedComments.map((comment) => (
                     <CommentItem 

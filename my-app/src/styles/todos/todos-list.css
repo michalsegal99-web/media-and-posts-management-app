@@ -1,0 +1,12 @@
+/* TODOS LIST COMPONENT */
+.todos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todos-list-empty {
+  color: #888;
+  text-align: center;
+  margin: 20px 0;
+}

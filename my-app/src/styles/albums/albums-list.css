@@ -1,0 +1,12 @@
+/* ALBUMS LIST COMPONENT */
+.albums-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.albums-list-empty {
+  text-align: center;
+  color: #888;
+  margin: 20px 0;
+}

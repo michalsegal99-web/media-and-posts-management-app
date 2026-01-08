@@ -1,0 +1,13 @@
+/* PHOTOS LIST COMPONENT */
+.photos-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.photos-list-empty {
+  text-align: center;
+  color: gray;
+  margin-top: 20px;
+}

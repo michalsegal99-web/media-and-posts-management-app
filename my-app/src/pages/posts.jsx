@@ -6,6 +6,7 @@ import PostsList from "../components/post/post-list";
 import AddPost from "../components/post/add-post"; 
 import SearchContainer from "../components/shared/search/search-general-container"; 
 import SelectContainer from "../components/shared/select/select-general-container";
+import '../styles/posts/posts.css';
 
 // --- שינוי 1: ייבוא פונקציות נוספות לטיפול בתגובות ---
 import { 
@@ -134,16 +135,13 @@ function Posts() {
 
     // --- Render ---
     return (
-        <div style={{ padding: "20px" }}>
+        <div className="posts-page">
             <h1>Posts Feed (Active User: {userId})</h1>
             
-            {loading && <p>Loading...</p>}
-            {error && <p style={{color: 'red'}}>{error}</p>}
+            {loading && <p className="posts-loading">Loading...</p>}
+            {error && <p className="posts-error">{error}</p>}
 
-            <div className="controls" style={{ 
-                marginBottom: "20px", display: "flex", gap: "20px", 
-                alignItems: "center", flexWrap: "wrap", borderBottom: "1px solid #eee", paddingBottom: "20px"
-            }}>
+            <div className="posts-controls">
                 <SearchContainer 
                     search={search} 
                     setSearch={setSearch}

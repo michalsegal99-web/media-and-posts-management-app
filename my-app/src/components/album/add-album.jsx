@@ -1,4 +1,5 @@
 import { useState } from "react";
+import '../../styles/albums/add-album.css';
 
 function AddAlbum({ onAdd }) {
     const [title, setTitle] = useState("");
@@ -15,9 +16,9 @@ function AddAlbum({ onAdd }) {
 
     if (!isOpen) {
         return (
-            <button 
+            <button
                 onClick={() => setIsOpen(true)}
-                style={{ padding: "10px 20px", backgroundColor: "#3b82f6", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", marginBottom: "20px" }}
+                className="add-album-button"
             >
                 + Create New Album
             </button>
@@ -25,19 +26,19 @@ function AddAlbum({ onAdd }) {
     }
 
     return (
-        <div style={{ marginBottom: "20px", padding: "15px", border: "1px solid #ddd", borderRadius: "8px", backgroundColor: "#f9f9f9" }}>
+        <div className="add-album-form-container">
             <h3>New Album</h3>
-            <form onSubmit={handleSubmit} style={{ display: "flex", gap: "10px" }}>
-                <input 
-                    type="text" 
-                    placeholder="Album Title..." 
+            <form onSubmit={handleSubmit} className="add-album-form">
+                <input
+                    type="text"
+                    placeholder="Album Title..."
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    style={{ padding: "8px", flex: 1, borderRadius: "4px", border: "1px solid #ccc" }}
+                    className="add-album-input"
                     autoFocus
                 />
-                <button type="submit" style={{ padding: "8px 16px", backgroundColor: "#22c55e", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Create</button>
-                <button type="button" onClick={() => setIsOpen(false)} style={{ padding: "8px 16px", backgroundColor: "#ef4444", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Cancel</button>
+                <button type="submit" className="add-album-create-btn">Create</button>
+                <button type="button" onClick={() => setIsOpen(false)} className="add-album-cancel-btn">Cancel</button>
             </form>
         </div>
     );

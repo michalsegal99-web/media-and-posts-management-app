@@ -1,18 +1,19 @@
 import Post from "./post"; // הקומפוננטה של פוסט בודד
+import '../../styles/posts/post-list.css';
 
 function PostsList({ posts, deletePost, updatePost, activeUserId }) {
     
     // בדיקה אם המערך ריק או לא קיים
     if (!posts || posts.length === 0) {
         return (
-            <div style={{ textAlign: "center", marginTop: "20px", color: "#888" }}>
+            <div className="posts-list-empty">
                 No posts found.
             </div>
         );
     }
 
     return (
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div className="posts-list">
             {posts.map((post) => (
                 <Post 
                     key={post.id} 

@@ -2,6 +2,7 @@ import { useState } from "react";
 // אנחנו מייבאים רק את ID ו-Title
 import SelectById from "./select-by-id";
 import SelectByTitle from "./select-by-title";
+import '../../../styles/select/select-general-container.css';
 
 function SelectContainer({ setSelectCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -15,35 +16,18 @@ function SelectContainer({ setSelectCriterion }) {
     };
 
     return (
-        <div style={{ position: "relative", display: "inline-block" }}>
+        <div className="select-general-container">
             {/* הכפתור הראשי */}
             <button 
                 onClick={toggleMenu}
-                style={{ 
-                    padding: "5px 10px", 
-                    cursor: "pointer",
-                    backgroundColor: "#f3f4f6",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px"
-                }}
+                className="select-general-button"
             >
                 Sort By {isOpen ? "▲" : "▼"}
             </button>
 
             {/* רשימת האפשרויות - מוצגת רק אם isOpen הוא true */}
             {isOpen && (
-                <div style={{
-                    position: "absolute",
-                    top: "100%",
-                    left: 0,
-                    border: "1px solid #ccc",
-                    backgroundColor: "white",
-                    zIndex: 10,
-                    display: "flex",
-                    flexDirection: "column",
-                    minWidth: "120px",
-                    boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
-                }}>
+                <div className="select-general-menu">
                     {/* כאן נשארו רק שתי האפשרויות הרלוונטיות לכולם */}
                     <SelectById onSelect={() => handleSelection('id')} />
                     <SelectByTitle onSelect={() => handleSelection('title')} />

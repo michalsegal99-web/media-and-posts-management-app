@@ -1,0 +1,15 @@
+/* SELECT BY TITLE COMPONENT */
+.select-by-title {
+  padding: 5px 10px;
+  cursor: pointer;
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  color: #1f3c76;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.select-by-title:hover {
+  background-color: #e5e7eb;
+}

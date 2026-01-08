@@ -1,0 +1,20 @@
+/* ADD TODO COMPONENT */
+.add-todo-container {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.add-todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.add-todo-input {
+  padding: 5px;
+  flex: 1;
+}
+
+.add-todo-button {
+  cursor: pointer;
+}

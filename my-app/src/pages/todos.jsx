@@ -9,6 +9,7 @@ import SelectTodoContainer from "../components/todo/select-todo-container";
 
 // ייבוא פונקציות ה-API
 import { getTodosByUser, addTodo, deleteTodo, updateTodo } from "../api/todos";
+import '../styles/todos/todos.css';
 
 function Todos() {
     // 2. שליפת המשתמש מהקונטקסט
@@ -118,17 +119,14 @@ function Todos() {
 
     // --- Render ---
     return (
-        <div style={{ padding: "20px" }}>
+        <div className="todos-page">
             <h1>Todos Management (User {userId})</h1>
 
-            {loading && <p>Loading...</p>}
-            {error && <p style={{ color: 'red' }}>{error}</p>}
+            {loading && <p className="todos-loading">Loading...</p>}
+            {error && <p className="todos-error">{error}</p>}
 
             {/* אזור הבקרה: חיפוש ומיון */}
-            <div className="controls" style={{ 
-                marginBottom: "20px", display: "flex", gap: "20px", 
-                alignItems: "center", flexWrap: "wrap", borderBottom: "1px solid #eee", paddingBottom: "20px"
-            }}>
+            <div className="todos-controls">
                 <SearchTodoContainer 
                     search={search} 
                     setSearch={setSearch}

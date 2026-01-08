@@ -1,6 +1,7 @@
 // src/components/todo.jsx
 import EditableField from "../shared/editable-field";
 import DeleteButton from "../shared/delete-button";
+import '../../styles/todos/todo.css';
 
 function Todo({ todo, deleteTodo, updateTodo }) {
     
@@ -16,25 +17,14 @@ function Todo({ todo, deleteTodo, updateTodo }) {
     };
 
     return (
-        <div
-            style={{
-                border: "1px solid #e5e7eb",
-                borderRadius: "8px",
-                padding: "0.75rem",
-                marginBottom: "0.5rem",
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                backgroundColor: todo.completed ? "#f9fafb" : "white"
-            }}
-        >
-            <span style={{ color: "#888", fontSize: "0.9em" }}>
+        <div className={`todo-item ${todo.completed ? 'todo-item-completed' : ''}`}>
+            <span className="todo-item-id">
                 <b>ID:</b> {todo.id}
             </span>
 
             {/* --- כאן השינוי הגדול: שימוש בקומפוננטה הגנרית --- */}
             {/* אנחנו עוטפים את זה ב-DIV כדי לתפוס את המקום */}
-            <div style={{ flex: 1 }}>
+            <div className="todo-item-title">
                 <EditableField 
                     value={todo.title} 
                     onSave={handleUpdateTitle} 
@@ -45,7 +35,7 @@ function Todo({ todo, deleteTodo, updateTodo }) {
                 type="checkbox"
                 checked={todo.completed}
                 onChange={handleToggle} 
-                style={{ cursor: "pointer", width: "18px", height: "18px" }}
+                className="todo-item-checkbox"
             />
 
             <DeleteButton handleDelete={handleDelete}/>

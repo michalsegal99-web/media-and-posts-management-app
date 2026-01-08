@@ -1,0 +1,37 @@
+/* ALBUM DETAILS PAGE */
+.album-details-container {
+  padding: 20px;
+}
+
+.album-details-back {
+  margin-bottom: 20px;
+}
+
+.album-details-back-link {
+  text-decoration: none;
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+.album-details-title {
+  margin-bottom: 20px;
+}
+
+.album-details-pagination {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+.album-details-load-more {
+  padding: 10px 30px;
+  font-size: 1rem;
+  background-color: #f3f4f6;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.album-details-end-message {
+  color: gray;
+}

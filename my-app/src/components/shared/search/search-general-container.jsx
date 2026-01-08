@@ -3,6 +3,7 @@ import { useState } from "react";
 // וודאי שהנתיבים לקבצים הקטנים נכונים
 import SearchByTitle from "./search-by-title";
 import SearchById from "./search-by-id";
+import '../../../styles/search-general-container.css';
 
 function SearchGeneralContainer({ search, setSearch, searchCriterion, setSearchCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -14,46 +15,28 @@ function SearchGeneralContainer({ search, setSearch, searchCriterion, setSearchC
     };
 
     return (
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+        <div className="search-general-container">
             
             {/* כפתור הבחירה (Dropdown) */}
-            <div style={{ position: "relative" }}>
+            <div className="search-general-dropdown-container">
                 <button 
                     onClick={() => setIsOpen(!isOpen)}
-                    style={{ 
-                        padding: "5px 10px", 
-                        cursor: "pointer",
-                        backgroundColor: "#f3f4f6",
-                        border: "1px solid #ccc",
-                        borderRadius: "4px"
-                    }}
+                    className="search-general-dropdown-button"
                 >
                     Search By: {searchCriterion.charAt(0).toUpperCase() + searchCriterion.slice(1)} ▼
                 </button>
 
                 {isOpen && (
-                    <div style={{
-                        position: "absolute",
-                        top: "100%",
-                        left: 0,
-                        backgroundColor: "white",
-                        border: "1px solid #ccc",
-                        borderRadius: "4px",
-                        zIndex: 10,
-                        display: "flex",
-                        flexDirection: "column",
-                        width: "120px",
-                        boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
-                    }}>
+                    <div className="search-general-dropdown-menu">
                         <button 
                             onClick={() => handleSelectCriterion('title')}
-                            style={{ padding: "8px", border: "none", background: "white", cursor: "pointer", textAlign: "left" }}
+                            className="search-general-dropdown-option"
                         >
                             Title
                         </button>
                         <button 
                             onClick={() => handleSelectCriterion('id')}
-                            style={{ padding: "8px", border: "none", background: "white", cursor: "pointer", textAlign: "left", borderTop: "1px solid #eee" }}
+                            className="search-general-dropdown-option"
                         >
                             ID
                         </button>

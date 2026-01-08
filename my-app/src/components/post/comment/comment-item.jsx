@@ -1,23 +1,18 @@
 import EditableField from "../../shared/editable-field";
 import DeleteButton from "../../shared/delete-button";
+import '../../../styles/posts/comment-item.css';
 
 function CommentItem({ comment, isOwner, onUpdate, onDelete }) {
     return (
-        <li style={{ 
-            marginBottom: "10px", 
-            padding: "10px", 
-            backgroundColor: isOwner ? "#eef2ff" : "#f9fafb", // צבע שונה אם זה שלי
-            border: "1px solid #eee",
-            borderRadius: "6px"
-        }}>
+        <li className={`comment-item ${isOwner ? 'comment-item-owner' : ''}`}>
             {/* כותרת קטנה עם האימייל */}
-            <div style={{ fontSize: "0.75rem", color: "#6b7280", marginBottom: "4px" }}>
+            <div className="comment-item-header">
                 {comment.email} {isOwner && <b>(You)</b>}
             </div>
 
-            <div style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+            <div className="comment-item-content">
                 {/* אזור התוכן - גנרי */}
-                <div style={{ flex: 1, fontSize: "0.9rem" }}>
+                <div className="comment-item-body">
                     {isOwner ? (
                         <EditableField 
                             value={comment.body}

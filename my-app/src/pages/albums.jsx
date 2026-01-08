@@ -8,6 +8,7 @@ import SelectContainer from "../components/shared/select/select-general-containe
 
 import AlbumsList from "../components/album/albums-list";
 import AddAlbum from "../components/album/add-album";
+import '../styles/albums/albums.css';
 
 function Albums() {
     const { user } = useUser();
@@ -79,11 +80,11 @@ function Albums() {
         });
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h1>My Albums</h1>
+        <div className="albums-container">
+            <h1 className="albums-header">My Albums</h1>
 
-            <div style={{ display: "flex", gap: "15px", marginBottom: "20px", flexWrap: "wrap", alignItems: "center" }}>
-                <SearchContainer 
+            <div className="albums-controls">
+                <SearchContainer
                     search={search} setSearch={setSearch}
                     searchCriterion={searchCriterion} setSearchCriterion={setSearchCriterion}
                 />
@@ -92,8 +93,8 @@ function Albums() {
 
             <AddAlbum onAdd={handleAdd} />
 
-            <AlbumsList 
-                albums={processedAlbums} 
+            <AlbumsList
+                albums={processedAlbums}
                 onUpdateAlbum={handleUpdateAlbum} // העברת הפונקציה החדשה למטה
             />
         </div>

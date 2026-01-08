@@ -5,6 +5,7 @@ import { getPhotosByAlbum, addPhoto, deletePhoto, updatePhoto } from "../api/alb
 // ודאי שהנתיבים תואמים לתיקיות שלך
 import PhotosList from "../components/album/photo/photos-list";
 import AddPhoto from "../components/album/photo/add-photo";
+import '../styles/albums/album-details.css';
 
 function AlbumDetails() {
     const { albumId } = useParams();
@@ -99,45 +100,41 @@ function AlbumDetails() {
     };
 
     return (
-        <div style={{ padding: "20px" }}>
-            <div style={{ marginBottom: "20px" }}>
-                <Link 
-                    to=".." 
+        <div className="album-details-container">
+            <div className="album-details-back">
+                <Link
+                    to=".."
                     relative="path"
-                    style={{ textDecoration: "none", color: "#3b82f6", fontWeight: "bold" }}
+                    className="album-details-back-link"
                 >
                     ← Back to Albums
                 </Link>
             </div>
 
-            <h2>Album #{albumId} - Photos</h2>
+            <h2 className="album-details-title">Album #{albumId} - Photos</h2>
 
             <AddPhoto onAdd={handleAdd} />
 
-            <PhotosList 
-                photos={photos} 
-                onDelete={handleDelete} 
+            <PhotosList
+                photos={photos}
+                onDelete={handleDelete}
                 onUpdate={handleUpdate} // הפונקציה המעודכנת
             />
 
-            <div style={{ textAlign: "center", marginTop: "30px", marginBottom: "50px" }}>
+            <div className="album-details-pagination">
                 {loading && <p>Loading photos...</p>}
-                
+
                 {!loading && hasMore && (
-                    <button 
+                    <button
                         onClick={() => setPage(prev => prev + 1)}
-                        style={{ 
-                            padding: "10px 30px", fontSize: "1rem", 
-                            backgroundColor: "#f3f4f6", border: "1px solid #ccc", 
-                            borderRadius: "5px", cursor: "pointer" 
-                        }}
+                        className="album-details-load-more"
                     >
                         Load More Photos...
                     </button>
                 )}
 
                 {!loading && !hasMore && photos.length > 0 && (
-                    <p style={{ color: "gray" }}>You have reached the end of the album.</p>
+                    <p className="album-details-end-message">You have reached the end of the album.</p>
                 )}
             </div>
         </div>

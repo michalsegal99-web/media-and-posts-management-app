@@ -1,0 +1,85 @@
+/* POST COMPONENT */
+.post {
+  border: 1px solid #ccc;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: white;
+  transition: border-color 0.2s ease;
+}
+
+.post-expanded {
+  border: 2px solid #3b82f6;
+}
+
+.post-owner {
+  background-color: #f0f9ff;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.post-meta {
+  color: #888;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.post-title {
+  flex: 1;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+.post-title span {
+  display: block;
+  padding: 2px 0;
+}
+
+.post-expand-btn {
+  padding: 4px 8px;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.post-expand-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.post-content {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.post-body {
+  margin-bottom: 15px;
+}
+
+.post-body p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.post-comments-toggle {
+  margin-top: 10px;
+  color: blue;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.post-comments-toggle:hover {
+  color: #2563eb;
+}

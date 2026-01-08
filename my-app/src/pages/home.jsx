@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom"; // 1. חובה לייבא את זה
 import '../styles/pages.css';
-import Header from '../components/shared/header';
+import Header from '../components/header';
 
 function Home() {
     return (
@@ -9,7 +9,7 @@ function Home() {
             <Header />
 
             {/* 2. החלק המשתנה: כאן ריאקט "יזריק" את הטודוס/פוסטים/אלבומים */}
-            <main className="home-content" style={{ padding: "20px" }}>
+            <main className="home-content">
                 <Outlet />
             </main>
         </div>

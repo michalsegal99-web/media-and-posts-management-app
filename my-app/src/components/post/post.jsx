@@ -2,6 +2,7 @@ import { useState } from "react";
 import EditableField from "../shared/editable-field";
 import CommentsSection from "./comment/comment-section";
 import DeleteButton from "../shared/delete-button";
+import '../../styles/posts/post.css';
 
 function Post({ post, deletePost, updatePost, activeUserId }) {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -11,17 +12,13 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
     const isOwner = post.userId === Number(activeUserId);
 
     return (
-        <div style={{ 
-            border: isExpanded ? "2px solid #3b82f6" : "1px solid #ccc",
-            margin: "10px 0", padding: "10px", borderRadius: "8px",
-            backgroundColor: isOwner ? "#f0f9ff" : "white" // הדגשה קלה לפוסטים שלי
-        }}>
+        <div className={`post ${isExpanded ? 'post-expanded' : ''} ${isOwner ? 'post-owner' : ''}`}>
             
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{color: "#888", fontSize: "0.8rem"}}>Post #{post.id} (User {post.userId})</span>
+            <div className="post-header">
+                <span className="post-meta">Post #{post.id} (User {post.userId})</span>
                 
                 {/* לוגיקה לכותרת: אם אני הבעלים - אפשר לערוך. אם לא - רק טקסט */}
-                <div style={{ flex: 1, margin: "0 10px", fontWeight: "bold" }}>
+                <div className="post-title">
                     {isOwner ? (
                         <EditableField 
                             value={post.title} 
@@ -32,7 +29,7 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
                     )}
                 </div>
 
-                <button onClick={() => setIsExpanded(!isExpanded)}>
+                <button onClick={() => setIsExpanded(!isExpanded)} className="post-expand-btn">
                     {isExpanded ? "Close" : "Read More"}
                 </button>
                  
@@ -43,10 +40,10 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
             </div>
 
             {isExpanded && (
-                <div style={{ marginTop: "15px", padding: "10px", background: "#fafafa" }}>
+                <div className="post-content">
                     
                     {/* גוף הפוסט - עריכה רק לבעלים */}
-                    <div style={{ marginBottom: "15px" }}>
+                    <div className="post-body">
                         {isOwner ? (
                             <EditableField 
                                 value={post.body} 
@@ -63,7 +60,7 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
                     {/* כפתור תגובות - זמין לכולם */}
                     <button 
                         onClick={() => setShowComments(!showComments)}
-                        style={{ marginTop: "10px", color: "blue", background: "none", border: "none", cursor: "pointer" }}
+                        className="post-comments-toggle"
                     >
                         {showComments ? "Hide Comments" : "Show Comments"}
                     </button>

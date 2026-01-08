@@ -1,0 +1,28 @@
+/* POSTS PAGE */
+.posts-page {
+  padding: 20px;
+}
+
+.posts-page h1 {
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.posts-loading,
+.posts-error {
+  margin: 10px 0;
+}
+
+.posts-error {
+  color: red;
+}
+
+.posts-controls {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}

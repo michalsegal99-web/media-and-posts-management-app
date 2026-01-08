@@ -28,9 +28,8 @@ function App() {
               <Route index element={<Login />} />
               <Route path="login" element={<Login />} />
               <Route path="register" element={<Register />} />
+              <Route path="/complete-profile" element={<CompleteProfile />} />
           </Route>
-
-          <Route path="/complete-profile" element={<CompleteProfile />} />
 
           {/* --- דפים מוגנים (האפליקציה עצמה) --- */}
           <Route element={<ProtectedRoute />}>
