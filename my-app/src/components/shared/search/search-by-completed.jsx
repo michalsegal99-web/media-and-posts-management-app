@@ -1,4 +1,3 @@
-// components/SearchByCompleted.jsx
 function SearchByCompleted({ setSearch }) {
     return (
         <div className="search-box">

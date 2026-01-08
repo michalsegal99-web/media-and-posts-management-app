@@ -5,10 +5,10 @@ function AddComment({ onAdd }) {
     const [body, setBody] = useState("");
 
     const handleClick = () => {
-        if (!body.trim()) return; // לא שולחים אם התיבה ריקה
+        if (!body.trim()) return;
         
-        onAdd(body); // הפעלת הפונקציה שהגיעה מהאבא
-        setBody(""); // ניקוי השדה
+        onAdd(body);
+        setBody("");
     };
 
     // טיפול בלחיצה על Enter

@@ -1,22 +1,16 @@
 import { useState, useEffect } from "react";
-import { useUser } from "../context/user-context"; // 1. ייבוא הקונטקסט
+import { useUser } from "../context/user-context";
 
-// ייבוא קומפוננטות UI
 import TodoList from "../components/todo/todos-list";
-import AddTodo from "../components/todo/add-todo"; // הקומפוננטה ששלחת
-import SearchTodoContainer from "../components/todo/search-todo-container";
-import SelectTodoContainer from "../components/todo/select-todo-container";
+import TodosActions from "../components/todo/todos-actions";
 
-// ייבוא פונקציות ה-API
 import { getTodosByUser, addTodo, deleteTodo, updateTodo } from "../api/todos";
 import '../styles/todos/todos.css';
 
 function Todos() {
-    // 2. שליפת המשתמש מהקונטקסט
     const { user } = useUser();
     const userId = user ? user.id : null;
 
-    // --- State ---
     const [todos, setTodos] = useState([]);
     const [search, setSearch] = useState("");
     const [searchCriterion, setSearchCriterion] = useState('title');
@@ -24,7 +18,6 @@ function Todos() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    // --- 1. Load Data ---
     useEffect(() => {
         async function loadData() {
             if (!userId) return;
@@ -44,7 +37,6 @@ function Todos() {
         loadData();
     }, [userId]);
 
-    // --- 2. Add Todo ---
     const handleAdd = async (newTitle) => {
         if (!userId) {
             alert("You must be logged in.");
@@ -66,7 +58,6 @@ function Todos() {
         }
     };
 
-    // --- 3. Remove Todo ---
     const handleRemove = async (id) => {
         try {
             await deleteTodo(id);
@@ -77,7 +68,6 @@ function Todos() {
         }
     };
 
-    // --- 4. Update Todo ---
     const handleUpdate = async (id, updatedFields) => {
         try {
             const oldTodo = todos.find(t => t.id === id);
@@ -93,7 +83,6 @@ function Todos() {
         }
     };
 
-    // --- 5. Filter & Sort Logic ---
     const processedTodos = [...todos]
         .filter(todo => {
             if (!search) return true;
@@ -117,7 +106,6 @@ function Todos() {
             return 0;
         });
 
-    // --- Render ---
     return (
         <div className="todos-page">
             <h1>Todos Management (User {userId})</h1>
@@ -125,20 +113,15 @@ function Todos() {
             {loading && <p className="todos-loading">Loading...</p>}
             {error && <p className="todos-error">{error}</p>}
 
-            {/* אזור הבקרה: חיפוש ומיון */}
-            <div className="todos-controls">
-                <SearchTodoContainer 
-                    search={search} 
-                    setSearch={setSearch}
-                    searchCriterion={searchCriterion}
-                    setSearchCriterion={setSearchCriterion}
-                />
-
-                <SelectTodoContainer setSelectCriterion={setSelectCriterion} />
-            </div>
-
-            {/* שימוש ישיר בקומפוננטה ששלחת */}
-            <AddTodo onAdd={handleAdd} />
+            <TodosActions
+                search={search}
+                setSearch={setSearch}
+                searchCriterion={searchCriterion}
+                setSearchCriterion={setSearchCriterion}
+                selectCriterion={selectCriterion}
+                setSelectCriterion={setSelectCriterion} 
+                onAdd={handleAdd}
+            />
 
             {/* רשימת המשימות */}
             <TodoList

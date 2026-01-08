@@ -1,7 +1,7 @@
 import Album from "./album";
 import '../../styles/albums/albums-list.css';
 
-function AlbumsList({ albums, onUpdateAlbum }) { // הוספנו prop
+function AlbumsList({ albums, onUpdateAlbum }) { 
     if (!albums || albums.length === 0) return <p className="albums-list-empty">No albums.</p>;
 
     return (
@@ -10,7 +10,7 @@ function AlbumsList({ albums, onUpdateAlbum }) { // הוספנו prop
                 <Album 
                     key={album.id} 
                     album={album} 
-                    onUpdate={onUpdateAlbum} // העברה לילד
+                    onUpdate={onUpdateAlbum}
                 />
             ))}
         </div>

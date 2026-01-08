@@ -1,15 +1,17 @@
 import { useState } from "react";
+import { useUser } from "../../context/user-context";
+
 import EditableField from "../shared/editable-field";
 import CommentsSection from "./comment/comment-section";
 import DeleteButton from "../shared/delete-button";
 import '../../styles/posts/post.css';
 
-function Post({ post, deletePost, updatePost, activeUserId }) {
+function Post({ post, deletePost, updatePost }) {
+    const { user } = useUser(); 
+
     const [isExpanded, setIsExpanded] = useState(false);
     const [showComments, setShowComments] = useState(false);
-
-    // בדיקת בעלות: האם ה-ID של יוצר הפוסט שווה ל-ID של המשתמש המחובר
-    const isOwner = post.userId === Number(activeUserId);
+    const isOwner = user && String(post.userId) === String(user.id);
 
     return (
         <div className={`post ${isExpanded ? 'post-expanded' : ''} ${isOwner ? 'post-owner' : ''}`}>
@@ -17,7 +19,6 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
             <div className="post-header">
                 <span className="post-meta">Post #{post.id} (User {post.userId})</span>
                 
-                {/* לוגיקה לכותרת: אם אני הבעלים - אפשר לערוך. אם לא - רק טקסט */}
                 <div className="post-title">
                     {isOwner ? (
                         <EditableField 
@@ -42,7 +43,6 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
             {isExpanded && (
                 <div className="post-content">
                     
-                    {/* גוף הפוסט - עריכה רק לבעלים */}
                     <div className="post-body">
                         {isOwner ? (
                             <EditableField 
@@ -57,7 +57,6 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
 
                     <hr />
 
-                    {/* כפתור תגובות - זמין לכולם */}
                     <button 
                         onClick={() => setShowComments(!showComments)}
                         className="post-comments-toggle"
@@ -66,7 +65,7 @@ function Post({ post, deletePost, updatePost, activeUserId }) {
                     </button>
 
                     {showComments && (
-                        <CommentsSection postId={post.id} userId={activeUserId} />
+                        <CommentsSection postId={post.id} />
                     )}
                 </div>
             )}

@@ -1,24 +1,18 @@
 import { useState, useEffect } from "react";
 import { useUser } from "../context/user-context";
-// הוספנו את updateAlbum לייבוא
 import { getAlbumsByUser, addAlbum, updateAlbum } from "../api/albums";
 
-import SearchContainer from "../components/shared/search/search-general-container";
-import SelectContainer from "../components/shared/select/select-general-container";
-
+import AlbumsActions from "../components/album/albums-actions";
 import AlbumsList from "../components/album/albums-list";
-import AddAlbum from "../components/album/add-album";
 import '../styles/albums/albums.css';
 
 function Albums() {
     const { user } = useUser();
     const [albums, setAlbums] = useState([]);
-
     const [search, setSearch] = useState("");
     const [searchCriterion, setSearchCriterion] = useState('title');
     const [selectCriterion, setSelectCriterion] = useState('id');
 
-    // 1. טעינת נתונים
     useEffect(() => {
         if (!user) return;
 
@@ -27,7 +21,6 @@ function Albums() {
             .catch(err => console.error("Failed to load albums", err));
     }, [user]);
 
-    // 2. הוספת אלבום
     const handleAdd = async (title) => {
         if (!user) return;
         
@@ -45,18 +38,15 @@ function Albums() {
         }
     };
 
-    // 3. עדכון שם אלבום (הפונקציה החדשה)
     const handleUpdateAlbum = async (id, newTitle) => {
         try {
             const oldAlbum = albums.find(a => a.id === id);
             if (!oldAlbum) return;
             
             const updatedAlbum = { ...oldAlbum, title: newTitle };
-            
-            // שליחה לשרת
+
             await updateAlbum(id, updatedAlbum);
 
-            // עדכון הסטייט
             setAlbums(prev => prev.map(a => a.id === id ? updatedAlbum : a));
         } catch (err) {
             console.error(err);
@@ -64,7 +54,6 @@ function Albums() {
         }
     };
 
-    // 4. סינון ומיון
     const processedAlbums = [...albums]
         .filter(album => {
             if (!search) return true;
@@ -83,19 +72,19 @@ function Albums() {
         <div className="albums-container">
             <h1 className="albums-header">My Albums</h1>
 
-            <div className="albums-controls">
-                <SearchContainer
-                    search={search} setSearch={setSearch}
-                    searchCriterion={searchCriterion} setSearchCriterion={setSearchCriterion}
-                />
-                <SelectContainer setSelectCriterion={setSelectCriterion} />
-            </div>
-
-            <AddAlbum onAdd={handleAdd} />
+            <AlbumsActions 
+                search={search}
+                setSearch={setSearch}
+                searchCriterion={searchCriterion}
+                setSearchCriterion={setSearchCriterion}
+                selectCriterion={selectCriterion}
+                setSelectCriterion={setSelectCriterion} 
+                onAdd={handleAdd}   
+            />
 
             <AlbumsList
                 albums={processedAlbums}
-                onUpdateAlbum={handleUpdateAlbum} // העברת הפונקציה החדשה למטה
+                onUpdateAlbum={handleUpdateAlbum}
             />
         </div>
     );

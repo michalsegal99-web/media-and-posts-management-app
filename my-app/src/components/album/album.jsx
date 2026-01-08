@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import EditableField from "../shared/editable-field"; // ודאי נתיב
+import EditableField from "../shared/editable-field"; 
 import '../../styles/albums/album.css';
 
 function Album({ album, onUpdate }) {

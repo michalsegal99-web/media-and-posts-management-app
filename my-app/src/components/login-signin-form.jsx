@@ -5,20 +5,18 @@ function Login_signin_form({ type, onSubmit }) {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [passwordVerify, setPasswordVerify] = useState(""); // רק ל-register
+  const [passwordVerify, setPasswordVerify] = useState("");
   const [error, setError] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // אם זה רישום, בודקים שסיסמה + אימות סיסמה זהים
     if (type === "register" && password !== passwordVerify) {
       setError("Passwords do not match!");
       return;
     }
 
     setError("");
-    // שולחים את הנתונים למי שמנהל אימות / API
     onSubmit({ username, password });
 
     setUsername("");

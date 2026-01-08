@@ -1,4 +1,3 @@
-// components/SearchTodoContainer.jsx
 import { useState } from "react";
 import SearchByTitle from "../shared/search/search-by-title";
 import SearchById from "../shared/search/search-by-id";
@@ -8,11 +7,10 @@ import '../../styles/todos/search-todo.css';
 function SearchTodoContainer({ setSearch, search, searchCriterion, setSearchCriterion }) {
     const [isOpen, setIsOpen] = useState(false);
 
-    // פונקציה לבחירת סוג החיפוש
     const handleSelectCriterion = (criterion) => {
         setSearchCriterion(criterion);
-        setSearch(""); // מאפסים את החיפוש כשמחליפים סוג
-        setIsOpen(false); // סוגרים את התפריט
+        setSearch("");
+        setIsOpen(false);
     };
 
     return (

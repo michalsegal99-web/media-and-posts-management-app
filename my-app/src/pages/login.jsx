@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import '../styles/pages.css';
 import Login_signin_form from '../components/login-signin-form';
 import Remote_button from '../components/shared/remote-button';
-import { loginUser } from "../api/users";
+import { getUserByName } from "../api/users";
 import { useUser } from "../context/user-context";
 
 function Login() {
@@ -11,7 +11,7 @@ function Login() {
 
   const handleLogin = async ({ username, password }) => {
     try {
-      const users = await loginUser(username);
+      const users = await getUserByName(username);
 
       if (!users || users.length === 0) {
         alert("User not found");
@@ -20,7 +20,6 @@ function Login() {
 
       const user = users[0];
 
-      // בדיקת סיסמה (כמו שעשית)
       if (user.website !== password) {
         alert("Incorrect password");
         return;

@@ -28,7 +28,6 @@ function Info() {
   // פונקציית עזר להצגת שורה בכתובת
   // היא מחברת את החלקים ומוסיפה פסיק רק אם שניהם קיימים
   const formatAddressLine = (part1, part2) => {
-    // מכניסים למערך, מסננים ערכים ריקים (filter), ומחברים עם פסיק ורווח (join)
     const line = [part1, part2].filter(Boolean).join(", ");
     return line ? <p>{line}</p> : null;
   };
@@ -46,25 +45,19 @@ function Info() {
 
             {!loading && userInfo ? (
               <>
-                {/* הצגה רק אם השדה קיים */}
                 {userInfo.name && <p><b>Name:</b> {userInfo.name}</p>}
                 {userInfo.username && <p><b>Username:</b> {userInfo.username}</p>}
                 {userInfo.email && <p><b>Email:</b> {userInfo.email}</p>}
                 {userInfo.phone && <p><b>Phone:</b> {userInfo.phone}</p>}
-
-                {/* מציגים את קו ההפרדה והכותרת רק אם יש כתובת */}
                 {userInfo.address && (
                     <>
                         <hr />
                         <h3>Address</h3>
-                        {/* שימוש בפונקציית העזר שיצרנו למעלה */}
                         {formatAddressLine(userInfo.address?.street, userInfo.address?.suite)}
                         {formatAddressLine(userInfo.address?.city, userInfo.address?.zipcode)}
                     </>
                 )}
-
-                {/* מציגים את החברה רק אם האובייקט קיים */}
-                {userInfo.company && (
+                {userInfo.company.name && (
                     <>
                         <hr />
                         <h3>Company</h3>

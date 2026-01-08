@@ -11,7 +11,6 @@ function CommentItem({ comment, isOwner, onUpdate, onDelete }) {
             </div>
 
             <div className="comment-item-content">
-                {/* אזור התוכן - גנרי */}
                 <div className="comment-item-body">
                     {isOwner ? (
                         <EditableField 

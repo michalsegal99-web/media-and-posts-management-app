@@ -3,14 +3,7 @@ import '../../../styles/albums/photo.css';
 
 function Photo({ photo, onUpdate, onDelete }) {
     
-    // פונקציית עזר לעדכון שדות שונים
     const handleFieldUpdate = (field, value) => {
-        // אנחנו בונים אובייקט חדש ושולחים אותו לאבא
-        // האבא (AlbumDetails) מצפה לקבל (id, updatedFields) או דומה
-        // לפי הקוד הקודם: onUpdate(id, newTitle). נצטרך לשנות את זה קצת.
-        
-        // נניח ש-onUpdate מקבל (id, key, value) או (id, fullObject)
-        // הדרך הכי פשוטה בלי לשנות את כל העולם:
         onUpdate(photo.id, { [field]: value });
     };
 
@@ -29,7 +22,7 @@ function Photo({ photo, onUpdate, onDelete }) {
 
             <div className="photo-content">
                 
-                {/* 1. עריכת כותרת */}
+                {/* עריכת כותרת */}
                 <div className="photo-field">
                     <span className="photo-field-label">Title:</span>
                     <EditableField 
@@ -38,7 +31,7 @@ function Photo({ photo, onUpdate, onDelete }) {
                     />
                 </div>
 
-                {/* 2. עריכת URL */}
+                {/* עריכת URL */}
                 <div className="photo-url-field">
                     <span className="photo-field-label">Image URL:</span>
                     <EditableField 

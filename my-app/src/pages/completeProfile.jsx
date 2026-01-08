@@ -31,7 +31,6 @@ function CompleteProfile() {
     }
 
     const newUser = {
-      // json-server יוסיף id אוטומטית
       name: fullName,
       username: username,
       email: email,
@@ -40,10 +39,10 @@ function CompleteProfile() {
         suite,
         city,
         zipcode,
-        geo: { lat: "", lng: "" } // ניתן להשאיר ריקים
+        geo: { lat: "", lng: "" }
       },
       phone,
-      website: password, // משתמש ב-password
+      website: password,
       company: {
         name: companyName,
         catchPhrase,
@@ -52,10 +51,7 @@ function CompleteProfile() {
     };
 
     try {
-      // שימוש בפונקציה חיצונית
       const savedUser = await registerUser(newUser);
-
-      // שמירת המשתמש ב-Context והעברה לעמוד Home
       login(savedUser);
       navigate(`/users/${savedUser.id}/home`);
 

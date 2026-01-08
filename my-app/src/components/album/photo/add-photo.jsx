@@ -10,10 +10,8 @@ function AddPhoto({ onAdd }) {
         e.preventDefault();
         if (!title.trim() || !url.trim()) return;
 
-        // בד"כ בשרת דמו משתמשים באותו URL גם לתמונה מלאה וגם ל-thumbnail
         onAdd({ title, url, thumbnailUrl: url });
-        
-        // איפוס
+
         setTitle("");
         setUrl("");
         setIsOpen(false);

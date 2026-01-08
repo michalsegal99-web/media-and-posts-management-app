@@ -1,4 +1,3 @@
-// components/SearchById.jsx
 function SearchById({ setSearch, search }) {
     return (
         <div className="search-box">

@@ -1,24 +1,22 @@
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../../context/user-context";
 
-function Remote_button({ name, userId }) {
+function Remote_button({ name }) {
   const navigate = useNavigate();
+  const { user } = useUser();
 
   const handleClick = () => {
-    // כפתורי התחברות / רישום
     if (name === "login" || name === "register") {
       navigate(`/${name}`);
       return;
     }
 
-    // כפתורי משתמש (חייבים userId)
-    if (!userId) {
-      console.error("userId is missing for user route");
+    if (!user || !user.id) {
+      console.error("Cannot navigate: User is not logged in");
       return;
     }
 
-    // --- התיקון כאן ---
-    // הוספנו את /home/ לנתיב כדי שיתאים ל-App.jsx
-    navigate(`/users/${userId}/home/${name}`);
+    navigate(`/users/${user.id}/home/${name}`);
   };
 
   return <button onClick={handleClick}>{name}</button>;

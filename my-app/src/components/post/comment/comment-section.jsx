@@ -1,31 +1,23 @@
-// src/components/posts/CommentsSection.jsx
 import { useState, useEffect } from "react";
-
-// ייבוא פונקציות ה-API ישירות
 import { getCommentsByPost, addComment, deleteComment, updateComment } from "../../../api/posts";
+import { useUser } from "../../../context/user-context";
 
-// ייבוא קומפוננטות UI
 import CommentItem from "./comment-item";
 import AddComment from "./add-comment";
 import SearchContainer from "../../../components/shared/search/search-general-container"; 
 import SelectContainer from "../../../components/shared/select/select-general-container";
 import '../../../styles/posts/comment-section.css';
 
-function CommentsSection({ postId, userId }) {
-    // --- State Variables (הועתקו מההוק) ---
+function CommentsSection({ postId }) {
+    const { user } = useUser();
+
     const [comments, setComments] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // חיפוש ומיון
     const [search, setSearch] = useState("");
-    // ברירת מחדל לחיפוש לפי גוף ההודעה. הוספתי הערה בהמשך למה זה חשוב.
     const [searchCriterion, setSearchCriterion] = useState('body'); 
     const [selectCriterion, setSelectCriterion] = useState('id');
 
-    // מזהה ייחודי למשתמש הנוכחי
-    const myEmail = `user${userId}@test.com`;
-
-    // --- 1. Load Data (GET) ---
     useEffect(() => {
         async function loadData() {
             setLoading(true);
@@ -41,12 +33,16 @@ function CommentsSection({ postId, userId }) {
         loadData();
     }, [postId]);
 
-    // --- 2. Add Comment (POST) ---
     const handleAdd = async (body) => {
+        if (!user) {
+            alert("Must be logged in to comment");
+            return;
+        }
+
         const newComment = {
             postId,
-            name: `User ${userId}`,
-            email: myEmail,
+            name: user.name,   
+            email: user.email, 
             body
         };
         try {
@@ -58,10 +54,8 @@ function CommentsSection({ postId, userId }) {
         }
     };
 
-    // --- 3. Remove Comment (DELETE) ---
     const handleRemove = async (id, ownerEmail) => {
-        // בדיקת הרשאות בצד לקוח
-        if (ownerEmail !== myEmail) {
+        if (!user || ownerEmail !== user.email) {
             alert("Unauthorized: You can only delete your own comments.");
             return;
         }
@@ -76,7 +70,6 @@ function CommentsSection({ postId, userId }) {
         }
     };
 
-    // --- 4. Update Comment (PUT) ---
     const handleUpdate = async (id, newBody) => {
         try {
             const oldComment = comments.find(c => c.id === id);
@@ -90,14 +83,11 @@ function CommentsSection({ postId, userId }) {
         }
     };
 
-    // --- 5. Filter & Sort Logic ---
     const processedComments = [...comments]
         .filter(comment => {
             if (!search) return true;
             const val = search.toLowerCase();
             
-            // הקומפוננטה הגנרית מחזירה 'title', אבל לתגובות אין כותרת.
-            // לכן אנחנו מתייחסים ל-'title' כאל חיפוש ב-'body'.
             if (searchCriterion === 'body' || searchCriterion === 'title') { 
                 return comment.body.toLowerCase().includes(val);
             }
@@ -111,19 +101,16 @@ function CommentsSection({ postId, userId }) {
         })
         .sort((a, b) => {
             if (selectCriterion === 'id') return a.id - b.id;
-            // מיון לפי אימייל (אופציונלי, אם כי ה-Select הגנרי תומך כרגע רק ב-ID ו-Title)
             if (selectCriterion === 'email') return a.email.localeCompare(b.email); 
             return 0;
         });
 
-    // --- Render ---
     if (loading) return <p>Loading comments...</p>;
 
     return (
         <div className="comment-section">
             <h4>Comments</h4>
 
-            {/* --- שימוש בקומפוננטות הגנריות לחיפוש ומיון --- */}
             <div className="comment-section-controls">
                 <SearchContainer 
                     search={search}
@@ -134,7 +121,6 @@ function CommentsSection({ postId, userId }) {
                 <SelectContainer setSelectCriterion={setSelectCriterion} />
             </div>
 
-            {/* --- רשימת התגובות --- */}
             <ul className="comment-section-list">
                 {processedComments.length === 0 && <p className="comment-section-empty">No comments found.</p>}
                 
@@ -142,15 +128,15 @@ function CommentsSection({ postId, userId }) {
                     <CommentItem 
                         key={comment.id}
                         comment={comment}
-                        isOwner={comment.email === myEmail} // הבדיקה עוברת כ-Prop
+                        isOwner={user && comment.email === user.email} 
                         onUpdate={handleUpdate}
                         onDelete={handleRemove}
                     />
                 ))}
             </ul>
 
-            {/* --- הוספת תגובה --- */}
-            <AddComment onAdd={handleAdd} />
+            {/* מציגים את אפשרות ההוספה רק אם המשתמש מחובר */}
+            {user && <AddComment onAdd={handleAdd} />}
         </div>
     );
 }

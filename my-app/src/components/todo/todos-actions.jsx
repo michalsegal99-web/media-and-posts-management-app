@@ -3,9 +3,7 @@ import SelectTodoContainer from "./select-todo-container";
 import AddTodo from "./add-todo";
 import '../../styles/todos/todos-actions.css';
 
-
-
-function TodosActions({search, setSearch, searchCriterion, setSearchCriterion, setSelectCriterion, handleAdd}) {
+function TodosActions({search, setSearch, searchCriterion, setSearchCriterion, selectCriterion, setSelectCriterion, handleAdd}) {
     return (
         <div className="todos-actions">
             <SearchTodoContainer
@@ -14,10 +12,10 @@ function TodosActions({search, setSearch, searchCriterion, setSearchCriterion, s
                 searchCriterion={searchCriterion}
                 setSearchCriterion={setSearchCriterion}
             />
-
-            <SelectTodoContainer setSelectCriterion={setSelectCriterion} />
-
-            {/* כאן אנחנו מעבירים את הפונקציה המקומית handleAdd */}
+            <SelectTodoContainer 
+                selectCriterion={selectCriterion}
+                setSelectCriterion={setSelectCriterion} 
+            />
             <AddTodo onAdd={handleAdd} />
         </div>
     )

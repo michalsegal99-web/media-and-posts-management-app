@@ -1,6 +1,4 @@
-// src/components/search/search-container.jsx
 import { useState } from "react";
-// וודאי שהנתיבים לקבצים הקטנים נכונים
 import SearchByTitle from "./search-by-title";
 import SearchById from "./search-by-id";
 import '../../../styles/search-general-container.css';
@@ -10,7 +8,7 @@ function SearchGeneralContainer({ search, setSearch, searchCriterion, setSearchC
 
     const handleSelectCriterion = (criterion) => {
         setSearchCriterion(criterion);
-        setSearch(""); // איפוס שדה החיפוש בעת מעבר
+        setSearch("");
         setIsOpen(false);
     };
 
@@ -40,12 +38,10 @@ function SearchGeneralContainer({ search, setSearch, searchCriterion, setSearchC
                         >
                             ID
                         </button>
-                        {/* הסרנו את Completed כי הוא לא רלוונטי לפוסטים ואלבומים */}
                     </div>
                 )}
             </div>
 
-            {/* הצגת שדה הקלט המתאים */}
             {searchCriterion === 'title' && <SearchByTitle search={search} setSearch={setSearch} />}
             {searchCriterion === 'id' && <SearchById search={search} setSearch={setSearch} />}
         </div>

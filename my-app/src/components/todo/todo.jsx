@@ -1,4 +1,3 @@
-// src/components/todo.jsx
 import EditableField from "../shared/editable-field";
 import DeleteButton from "../shared/delete-button";
 import '../../styles/todos/todo.css';
@@ -11,7 +10,6 @@ function Todo({ todo, deleteTodo, updateTodo }) {
         updateTodo(todo.id, { completed: !todo.completed });
     };
 
-    // הפונקציה שתעבור לקומפוננטה הגנרית ותרוץ רק כשלוחצים Save
     const handleUpdateTitle = (newTitle) => {
         updateTodo(todo.id, { title: newTitle });
     };
@@ -22,8 +20,6 @@ function Todo({ todo, deleteTodo, updateTodo }) {
                 <b>ID:</b> {todo.id}
             </span>
 
-            {/* --- כאן השינוי הגדול: שימוש בקומפוננטה הגנרית --- */}
-            {/* אנחנו עוטפים את זה ב-DIV כדי לתפוס את המקום */}
             <div className="todo-item-title">
                 <EditableField 
                     value={todo.title} 

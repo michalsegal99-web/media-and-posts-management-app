@@ -1,9 +1,8 @@
-import Post from "./post"; // הקומפוננטה של פוסט בודד
+import Post from "./post";
 import '../../styles/posts/post-list.css';
 
-function PostsList({ posts, deletePost, updatePost, activeUserId }) {
-    
-    // בדיקה אם המערך ריק או לא קיים
+function PostsList({ posts, deletePost, updatePost }) {
+
     if (!posts || posts.length === 0) {
         return (
             <div className="posts-list-empty">
@@ -18,13 +17,8 @@ function PostsList({ posts, deletePost, updatePost, activeUserId }) {
                 <Post 
                     key={post.id} 
                     post={post}
-                    
-                    // העברת הפונקציות (מההוק -> לרשימה -> לפריט הבודד)
                     deletePost={deletePost}
                     updatePost={updatePost}
-                    
-                    // העברת המזהה כדי שנדע בתוך הפוסט אם זה "שלי" או לא
-                    activeUserId={activeUserId} 
                 />
             ))}
         </div>

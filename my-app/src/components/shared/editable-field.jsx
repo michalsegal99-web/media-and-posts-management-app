@@ -6,7 +6,6 @@ function EditableField({ value, onSave }) {
     const [tempValue, setTempValue] = useState(value);
 
     const handleSave = (e) => {
-        // מונע מהקליק לעבור לאלמנטים מתחת (חשוב מאוד בתוך כרטיסיות!)
         e.preventDefault(); 
         e.stopPropagation(); 
         
@@ -28,7 +27,6 @@ function EditableField({ value, onSave }) {
     };
 
     const handleClickInput = (e) => {
-        // מאפשר הקלדה בלי שהדף יקפוץ
         e.preventDefault();
         e.stopPropagation();
     };
@@ -36,17 +34,17 @@ function EditableField({ value, onSave }) {
     if (isEditing) {
         return (
             <div className="editable-field-container">
-                {/* שדה הקלט */}
+
                 <input 
                     type="text" 
                     value={tempValue} 
                     onChange={(e) => setTempValue(e.target.value)}
-                    onClick={handleClickInput} // חשוב למניעת גרירת הלינק
+                    onClick={handleClickInput} 
                     className="editable-field-input"
                     autoFocus
                 />
                 
-                {/* כפתורים בשורה נפרדת */}
+
                 <div className="editable-field-buttons">
                     <button 
                         onClick={handleSave}
@@ -61,11 +59,11 @@ function EditableField({ value, onSave }) {
                         ✕ Cancel
                     </button>
                 </div>
+
             </div>
         );
     }
 
-    // מצב תצוגה רגיל
     return (
         <div 
             onClick={startEditing} 

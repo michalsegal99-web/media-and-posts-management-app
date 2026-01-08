@@ -1,4 +1,3 @@
-// components/AddTodo.jsx
 import { useState } from "react";
 import '../../styles/todos/add-todo.css';
 
@@ -6,11 +5,11 @@ function AddTodo({ onAdd }) {
     const [title, setTitle] = useState("");
 
     const handleSubmit = (e) => {
-        e.preventDefault(); // מונע ריענון של הדף אם זה בתוך form
-        if (!title) return; // הגנה: לא להוסיף אם ריק
+        e.preventDefault();
+        if (!title) return;
 
-        onAdd(title); // שליחת המידע לאבא
-        setTitle(""); // ניקוי השדה לאחר ההוספה
+        onAdd(title); 
+        setTitle("");
     };
 
     return (

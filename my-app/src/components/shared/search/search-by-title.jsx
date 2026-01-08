@@ -1,4 +1,3 @@
-// components/SearchByTitle.jsx
 function SearchByTitle({ setSearch, search }) {
     return (
         <div className="search-box">

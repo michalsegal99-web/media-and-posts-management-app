@@ -1,28 +1,23 @@
 import { useState, useEffect } from "react";
 import { useUser } from "../context/user-context";
 
-// ייבוא הקומפוננטות
+import PostsActions from "../components/post/posts-actions"
 import PostsList from "../components/post/post-list";
-import AddPost from "../components/post/add-post"; 
-import SearchContainer from "../components/shared/search/search-general-container"; 
-import SelectContainer from "../components/shared/select/select-general-container";
 import '../styles/posts/posts.css';
 
-// --- שינוי 1: ייבוא פונקציות נוספות לטיפול בתגובות ---
 import { 
     getAllPosts, 
     addPost, 
     deletePost, 
     updatePost,
-    getCommentsByPost, // ייבוא חדש
-    deleteComment      // ייבוא חדש
+    getCommentsByPost, 
+    deleteComment      
 } from "../api/posts";
 
 function Posts() {
     const { user } = useUser();
     const userId = user ? user.id : null;
 
-    // --- State ---
     const [posts, setPosts] = useState([]);
     const [search, setSearch] = useState("");
     const [searchCriterion, setSearchCriterion] = useState('title');
@@ -30,7 +25,6 @@ function Posts() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    // --- 1. Load Data ---
     useEffect(() => {
         async function loadData() {
             setLoading(true);
@@ -48,7 +42,6 @@ function Posts() {
         loadData();
     }, []); 
 
-    // --- 2. Add Post ---
     const handleAdd = async (title, body) => {
         if (!userId) {
             alert("You must be logged in to add a post");
@@ -70,25 +63,16 @@ function Posts() {
         }
     };
 
-    // --- 3. Remove Post & Its Comments (Cascade Delete) ---
     const handleRemove = async (postId) => {
         if (!window.confirm("Are you sure? This will delete the post and all its comments.")) return;
 
         try {
-            // שלב א': שליפת כל התגובות של הפוסט הזה
             const comments = await getCommentsByPost(postId);
-
-            // שלב ב': מחיקת כל התגובות במקביל
-            // אנחנו יוצרים מערך של הבטחות (Promises) למחיקה
             const deletePromises = comments.map(comment => deleteComment(comment.id));
-            
-            // Promise.all מחכה שכל המחיקות יסתיימו לפני שממשיכים
             await Promise.all(deletePromises);
 
-            // שלב ג': מחיקת הפוסט עצמו (רק אחרי שהתגובות נמחקו)
             await deletePost(postId);
 
-            // שלב ד': עדכון התצוגה
             setPosts(prev => prev.filter(p => p.id !== postId));
             
         } catch (err) {
@@ -97,7 +81,6 @@ function Posts() {
         }
     };
 
-    // --- 4. Update Post ---
     const handleUpdate = async (id, updatedFields) => {
         try {
             const oldPost = posts.find(p => p.id === id);
@@ -113,7 +96,6 @@ function Posts() {
         }
     };
 
-    // --- 5. Filter & Sort Logic ---
     const processedPosts = [...posts]
         .filter(post => {
             if (!search) return true;
@@ -133,7 +115,6 @@ function Posts() {
             return 0;
         });
 
-    // --- Render ---
     return (
         <div className="posts-page">
             <h1>Posts Feed (Active User: {userId})</h1>
@@ -141,18 +122,15 @@ function Posts() {
             {loading && <p className="posts-loading">Loading...</p>}
             {error && <p className="posts-error">{error}</p>}
 
-            <div className="posts-controls">
-                <SearchContainer 
-                    search={search} 
-                    setSearch={setSearch}
-                    searchCriterion={searchCriterion}
-                    setSearchCriterion={setSearchCriterion}
-                />
-
-                <SelectContainer setSelectCriterion={setSelectCriterion} />
-            </div>
-
-            <AddPost onAdd={handleAdd} />
+            <PostsActions
+                search={search}
+                setSearch={setSearch}
+                searchCriterion={searchCriterion}
+                setSearchCriterion={setSearchCriterion}
+                selectCriterion={selectCriterion}
+                setSelectCriterion={setSelectCriterion}
+                onAdd={handleAdd} 
+            />
 
             <PostsList 
                 posts={processedPosts} 

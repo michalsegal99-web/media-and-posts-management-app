@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getPhotosByAlbum, addPhoto, deletePhoto, updatePhoto } from "../api/albums";
 
-// ודאי שהנתיבים תואמים לתיקיות שלך
 import PhotosList from "../components/album/photo/photos-list";
 import AddPhoto from "../components/album/photo/add-photo";
 import '../styles/albums/album-details.css';
@@ -12,13 +11,10 @@ function AlbumDetails() {
     
     const [photos, setPhotos] = useState([]);
     const [loading, setLoading] = useState(false);
-    
-    // Pagination
     const [page, setPage] = useState(0); 
     const LIMIT = 7; 
     const [hasMore, setHasMore] = useState(true);
 
-    // 1. טעינת תמונות
     useEffect(() => {
         async function loadPhotos() {
             setLoading(true);
@@ -45,7 +41,6 @@ function AlbumDetails() {
         loadPhotos();
     }, [albumId, page]);
 
-    // 2. הוספה
     const handleAdd = async ({ title, url, thumbnailUrl }) => {
         const newPhotoData = {
             albumId: Number(albumId),
@@ -63,7 +58,6 @@ function AlbumDetails() {
         }
     };
 
-    // 3. מחיקה
     const handleDelete = async (photoId) => {
         if (!window.confirm("Are you sure you want to delete this photo?")) return;
 
@@ -75,17 +69,13 @@ function AlbumDetails() {
         }
     };
 
-    // 4. עדכון (כעת תומך בשינוי כל שדה)
     const handleUpdate = async (photoId, updatedFields) => {
-        // updatedFields מגיע בתור: { title: "..." } או { thumbnailUrl: "..." }
         
         const oldPhoto = photos.find(p => p.id === photoId);
         if (!oldPhoto) return;
 
-        // יצירת אובייקט מעודכן
         const updatedData = { ...oldPhoto, ...updatedFields };
 
-        // אם עדכנו את ה-Thumbnail, נעדכן גם את ה-URL הראשי (לצורך העקביות)
         if (updatedFields.thumbnailUrl) {
             updatedData.url = updatedFields.thumbnailUrl;
         }
@@ -118,7 +108,7 @@ function AlbumDetails() {
             <PhotosList
                 photos={photos}
                 onDelete={handleDelete}
-                onUpdate={handleUpdate} // הפונקציה המעודכנת
+                onUpdate={handleUpdate} 
             />
 
             <div className="album-details-pagination">
