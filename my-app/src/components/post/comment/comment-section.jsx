@@ -33,7 +33,7 @@ function CommentsSection({ postId }) {
         loadData();
     }, [postId]);
 
-    const handleAdd = async (body) => {
+    const handleAdd = async (name, body) => {
         if (!user) {
             alert("Must be logged in to comment");
             return;
@@ -41,9 +41,9 @@ function CommentsSection({ postId }) {
 
         const newComment = {
             postId,
-            name: user.name,   
+            name: name,        
             email: user.email, 
-            body
+            body: body
         };
         try {
             const created = await addComment(newComment);
@@ -56,7 +56,7 @@ function CommentsSection({ postId }) {
 
     const handleRemove = async (id, ownerEmail) => {
         if (!user || ownerEmail !== user.email) {
-            alert("Unauthorized: You can only delete your own comments.");
+            alert("Unauthorized");
             return;
         }
         if (!window.confirm("Delete comment?")) return;
@@ -70,10 +70,11 @@ function CommentsSection({ postId }) {
         }
     };
 
-    const handleUpdate = async (id, newBody) => {
+    const handleUpdate = async (id, fieldsToUpdate) => {
         try {
             const oldComment = comments.find(c => c.id === id);
-            const updatedComment = { ...oldComment, body: newBody };
+            // מיזוג השדות החדשים לתוך הישנים
+            const updatedComment = { ...oldComment, ...fieldsToUpdate };
             
             await updateComment(id, updatedComment);
             setComments(prev => prev.map(c => c.id === id ? updatedComment : c));
@@ -88,15 +89,10 @@ function CommentsSection({ postId }) {
             if (!search) return true;
             const val = search.toLowerCase();
             
-            if (searchCriterion === 'body' || searchCriterion === 'title') { 
-                return comment.body.toLowerCase().includes(val);
-            }
-            if (searchCriterion === 'email') {
-                return comment.email.toLowerCase().includes(val);
-            }
-            if (searchCriterion === 'id') {
-                return comment.id.toString().includes(val);
-            }
+            if (searchCriterion === 'body') return comment.body.toLowerCase().includes(val);
+            if (searchCriterion === 'title') return comment.name.toLowerCase().includes(val); // חיפוש ב-name
+            if (searchCriterion === 'email') return comment.email.toLowerCase().includes(val);
+            if (searchCriterion === 'id') return comment.id.toString().includes(val);
             return true;
         })
         .sort((a, b) => {
@@ -135,7 +131,6 @@ function CommentsSection({ postId }) {
                 ))}
             </ul>
 
-            {/* מציגים את אפשרות ההוספה רק אם המשתמש מחובר */}
             {user && <AddComment onAdd={handleAdd} />}
         </div>
     );

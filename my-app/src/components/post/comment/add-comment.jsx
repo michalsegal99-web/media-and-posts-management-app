@@ -2,35 +2,44 @@ import { useState } from "react";
 import '../../../styles/posts/add-comment.css';
 
 function AddComment({ onAdd }) {
+    const [title, setTitle] = useState(""); 
     const [body, setBody] = useState("");
 
     const handleClick = () => {
-        if (!body.trim()) return;
+        if (!title.trim() || !body.trim()) return;
         
-        onAdd(body);
-        setBody("");
-    };
+        onAdd(title, body);
 
-    // טיפול בלחיצה על Enter
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter') {
-            handleClick();
-        }
+        setTitle("");
+        setBody("");
     };
 
     return (
         <div className="add-comment-container">
+            <h4>Add a Comment</h4>
+            
+            {/* שדה לכותרת התגובה (name) */}
             <input 
                 type="text" 
-                placeholder="Write a comment..." 
+                placeholder="Subject / Title" 
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="add-comment-input title-input"
+                style={{ marginBottom: '8px', fontWeight: 'bold' }}
+            />
+
+            {/* שדה לתוכן התגובה (body) */}
+            <textarea 
+                placeholder="Write your comment here..." 
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="add-comment-input"
+                className="add-comment-input body-input"
+                rows="3"
             />
+
             <button 
                 onClick={handleClick}
-                disabled={!body.trim()} // הכפתור לא פעיל אם אין טקסט
+                disabled={!title.trim() || !body.trim()} 
                 className="add-comment-button"
             >
                 Post

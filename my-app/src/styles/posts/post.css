@@ -42,7 +42,7 @@
 
 .post-expand-btn {
   padding: 4px 8px;
-  background-color: #f3f4f6;
+  background-color: #2b4f96;
   border: 1px solid #d1d5db;
   border-radius: 4px;
   cursor: pointer;
@@ -51,7 +51,7 @@
 }
 
 .post-expand-btn:hover {
-  background-color: #e5e7eb;
+  background-color: #7b9fe7;
 }
 
 .post-content {
@@ -81,5 +81,5 @@
 }
 
 .post-comments-toggle:hover {
-  color: #2563eb;
+  color: #82a6f2;
 }
