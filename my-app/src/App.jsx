@@ -29,14 +29,12 @@ function App() {
 
           {/* --- דפים מוגנים (האפליקציה עצמה) --- */}
           <Route element={<ProtectedRoute />}>
-             {/* Home משמש כ-Layout לכל הדפים הפנימיים */}
              <Route path="/users/:userId/home" element={<Home />}>
                 <Route index element={<h2>Welcome! Select a tab.</h2>} />
                 <Route path="todos" element={<Todos />} />
                 <Route path="posts" element={<Posts />} />
-                <Route path="albums" element={<Albums />} >
-                  <Route path=":albumId" element={<AlbumDetails />} />
-                </Route>
+                <Route path="albums" element={<Albums />} />
+                <Route path="albums/:albumId" element={<AlbumDetails />} />
              </Route>
           </Route>
 
