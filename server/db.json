@@ -175,20 +175,6 @@
       "name": "quisquam laborum reiciendis aut",
       "email": "Alessandra.Nitzsche@stephania.us",
       "body": "repudiandae aliquam maxime cupiditate consequatur id\nquas error repellendus\ntotam officia dolorem beatae natus cum exercitationem\nasperiores dolor ea"
-    },
-    {
-      "id": "08ea",
-      "postId": "11",
-      "name": "User 1",
-      "email": "user1@test.com",
-      "body": "עעעעעעעעעעעעע"
-    },
-    {
-      "id": "af7a",
-      "postId": "3",
-      "name": "Leanne Graham",
-      "email": "Sincere@april.biz",
-      "body": "ששכשקכ"
     }
   ],
   "albums": [
@@ -493,7 +479,7 @@
         }
       },
       "phone": "1-770-736-8031 x56442",
-      "website": "hildegard.org",
+      "website": "12",
       "company": {
         "name": "Romaguera-Crona",
         "catchPhrase": "Multi-layered client-server neural-net",
@@ -544,29 +530,6 @@
         "name": "Romaguera-Jacobson",
         "catchPhrase": "Face to face bifurcated interface",
         "bs": "e-enable strategic applications"
-      }
-    },
-    {
-      "id": "d722",
-      "name": "רחל ברנט",
-      "username": "tamar",
-      "email": "rachelirb@gmail.com",
-      "address": {
-        "street": "זיו יוסף 8",
-        "suite": "קומה 3 דירה 8",
-        "city": "ירושלים",
-        "zipcode": "9530908",
-        "geo": {
-          "lat": "",
-          "lng": ""
-        }
-      },
-      "phone": "0546591509",
-      "website": "12",
-      "company": {
-        "name": "",
-        "catchPhrase": "",
-        "bs": ""
       }
     }
   ]
