@@ -124,7 +124,7 @@ function AlbumDetails() {
                 )}
 
                 {!loading && !hasMore && photos.length > 0 && (
-                    <p className="album-details-end-message">You have reached the end of the album.</p>
+                    <p className="album-details-end-message">End of the album.</p>
                 )}
             </div>
         </div>

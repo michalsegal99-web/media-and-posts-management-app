@@ -18,17 +18,14 @@ function AddComment({ onAdd }) {
         <div className="add-comment-container">
             <h4>Add a Comment</h4>
             
-            {/* שדה לכותרת התגובה (name) */}
             <input 
                 type="text" 
                 placeholder="Subject / Title" 
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="add-comment-input title-input"
-                style={{ marginBottom: '8px', fontWeight: 'bold' }}
             />
 
-            {/* שדה לתוכן התגובה (body) */}
             <textarea 
                 placeholder="Write your comment here..." 
                 value={body}
@@ -42,7 +39,7 @@ function AddComment({ onAdd }) {
                 disabled={!title.trim() || !body.trim()} 
                 className="add-comment-button"
             >
-                Post
+                Post Comment
             </button>
         </div>
     );

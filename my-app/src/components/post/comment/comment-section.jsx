@@ -4,8 +4,6 @@ import { useUser } from "../../../context/user-context";
 
 import CommentItem from "./comment-item";
 import AddComment from "./add-comment";
-import SearchContainer from "../../../components/shared/search/search-general-container"; 
-import SelectContainer from "../../../components/shared/select/select-general-container";
 import '../../../styles/posts/comment-section.css';
 
 function CommentsSection({ postId }) {
@@ -13,10 +11,6 @@ function CommentsSection({ postId }) {
 
     const [comments, setComments] = useState([]);
     const [loading, setLoading] = useState(false);
-
-    const [search, setSearch] = useState("");
-    const [searchCriterion, setSearchCriterion] = useState('body'); 
-    const [selectCriterion, setSelectCriterion] = useState('id');
 
     useEffect(() => {
         async function loadData() {
@@ -73,7 +67,6 @@ function CommentsSection({ postId }) {
     const handleUpdate = async (id, fieldsToUpdate) => {
         try {
             const oldComment = comments.find(c => c.id === id);
-            // מיזוג השדות החדשים לתוך הישנים
             const updatedComment = { ...oldComment, ...fieldsToUpdate };
             
             await updateComment(id, updatedComment);
@@ -84,43 +77,15 @@ function CommentsSection({ postId }) {
         }
     };
 
-    const processedComments = [...comments]
-        .filter(comment => {
-            if (!search) return true;
-            const val = search.toLowerCase();
-            
-            if (searchCriterion === 'body') return comment.body.toLowerCase().includes(val);
-            if (searchCriterion === 'title') return comment.name.toLowerCase().includes(val); // חיפוש ב-name
-            if (searchCriterion === 'email') return comment.email.toLowerCase().includes(val);
-            if (searchCriterion === 'id') return comment.id.toString().includes(val);
-            return true;
-        })
-        .sort((a, b) => {
-            if (selectCriterion === 'id') return a.id - b.id;
-            if (selectCriterion === 'email') return a.email.localeCompare(b.email); 
-            return 0;
-        });
-
     if (loading) return <p>Loading comments...</p>;
 
     return (
         <div className="comment-section">
             <h4>Comments</h4>
-
-            <div className="comment-section-controls">
-                <SearchContainer 
-                    search={search}
-                    setSearch={setSearch}
-                    searchCriterion={searchCriterion}
-                    setSearchCriterion={setSearchCriterion}
-                />
-                <SelectContainer setSelectCriterion={setSelectCriterion} />
-            </div>
-
             <ul className="comment-section-list">
-                {processedComments.length === 0 && <p className="comment-section-empty">No comments found.</p>}
+                {comments.length === 0 && <p className="comment-section-empty">No comments found.</p>}
                 
-                {processedComments.map((comment) => (
+                {comments.map((comment) => (
                     <CommentItem 
                         key={comment.id}
                         comment={comment}

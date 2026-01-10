@@ -1,80 +1,60 @@
-/* ADD POST COMPONENT */
-.add-post-button {
-  padding: 10px 20px;
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-bottom: 20px;
-  transition: background-color 0.2s ease;
-}
-
-.add-post-button:hover {
-  background-color: #2563eb;
-}
-
-.add-post-container {
-  border: 1px solid #e5e7eb;
-  padding: 15px;
-  border-radius: 8px;
-  background-color: #f9fafb;
-  margin-bottom: 20px;
-}
-
-.add-post-title {
-  margin: 0 0 10px 0;
-}
-
-.add-post-form {
+.add-comment-container {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; 
   gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
 }
 
-.add-post-input,
-.add-post-textarea {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.add-comment-container h4 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.add-comment-input {
+  width: 100%; 
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 0.95rem;
   font-family: inherit;
+  box-sizing: border-box; 
 }
 
-.add-post-textarea {
-  resize: vertical;
-  min-height: 100px;
+.title-input {
+    font-weight: bold;
 }
 
-.add-post-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 5px;
+.body-input {
+    resize: vertical; 
+    min-height: 80px;
 }
 
-.add-post-submit {
-  padding: 8px 16px;
-  background-color: #22c55e;
+.add-comment-input:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.add-comment-button {
+  align-self: flex-end;
+  padding: 8px 20px;
+  background-color: #0d6efd;
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
-.add-post-submit:hover {
-  background-color: #16a34a;
+.add-comment-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 
-.add-post-cancel {
-  padding: 8px 16px;
-  background-color: #ef4444;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.add-post-cancel:hover {
-  background-color: #dc2626;
+.add-comment-button:not(:disabled):hover {
+  background-color: #0b5ed7;
 }

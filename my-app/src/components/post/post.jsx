@@ -29,15 +29,15 @@ function Post({ post, deletePost, updatePost }) {
                         <span>{post.title}</span>
                     )}
                 </div>
-
-                <button onClick={() => setIsExpanded(!isExpanded)} className="post-expand-btn">
-                    {isExpanded ? "Close" : "Read More"}
-                </button>
-                 
+                
                 {/* כפתור מחיקה - מוצג רק לבעלים */}
                 {isOwner && (
                     <DeleteButton handleDelete={() => deletePost(post.id)}/>
                 )}
+                
+                <button onClick={() => setIsExpanded(!isExpanded)} className="post-expand-btn">
+                    {isExpanded ? "Close" : "Read More"}
+                </button>
             </div>
 
             {isExpanded && (
