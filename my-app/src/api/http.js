@@ -13,7 +13,6 @@ async function request(endpoint, options = {}) {
     throw new Error(`HTTP error ${res.status}`);
   }
 
-  // DELETE מחזיר body ריק ב־json-server
   if (res.status === 204) return null;
 
   return res.json();

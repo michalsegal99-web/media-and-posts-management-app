@@ -8,6 +8,6 @@
 
 .photos-list-empty {
   text-align: center;
-  color: gray;
+  color: rgb(128, 128, 128);
   margin-top: 20px;
 }

@@ -13,9 +13,7 @@ export function updateAlbum(id, data) {
     return put(`/albums/${id}`, data);
 }
 
-// --- PHOTOS (נשתמש בזה בהמשך) ---
 export function getPhotosByAlbum(albumId, start = 0, limit = 10) {
-    // שליפה בחלקים (Lazy Loading) לפי דרישת התרגיל
     return get(`/photos?albumId=${albumId}&_start=${start}&_limit=${limit}`);
 }
 

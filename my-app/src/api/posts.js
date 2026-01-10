@@ -1,4 +1,4 @@
-import { get, post, put, del } from "./http"; // הקובץ הגנרי שלך
+import { get, post, put, del } from "./http"; 
 
 // --- POSTS ---
 export function getAllPosts() {
