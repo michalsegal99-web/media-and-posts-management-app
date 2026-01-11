@@ -59,6 +59,7 @@ function Todos() {
     };
 
     const handleRemove = async (id) => {
+        if (!window.confirm("Are you sure you want to delete this todo?")) return;
         try {
             await deleteTodo(id);
             setTodos(prev => prev.filter(t => t.id !== id));
